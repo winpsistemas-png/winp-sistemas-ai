@@ -1,0 +1,20 @@
+{
+  "name": "winp-atendimento",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    {
+      "name": "DEMO_USER_RATE",
+      "namespace_id": "34071501",
+      "simple": { "limit": 6, "period": 60 },
+    },
+    {
+      "name": "DEMO_GLOBAL_RATE",
+      "namespace_id": "34071502",
+      "simple": { "limit": 12, "period": 60 },
+    },
+  ],
+}

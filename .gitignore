@@ -1,0 +1,16 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+dist/
+console/node_modules/
+console/.next/
+console/out/
+console/.env*
+!console/.env.example
+console/tests/auth.fixture.local.json
+console/.vercel/
+
+/sessoes/

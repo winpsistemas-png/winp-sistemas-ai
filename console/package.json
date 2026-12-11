@@ -1,0 +1,35 @@
+{
+  "name": "winp-atendimento-console",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --test tests/rls.test.mjs tests/text-response.test.mjs tests/meta-whatsapp.test.mjs",
+    "test:auth": "node --test tests/auth.e2e.mjs",
+    "test:agents": "node --test tests/agents.e2e.mjs",
+    "test:knowledge": "node --test tests/knowledge.e2e.mjs",
+    "test:text": "node --test tests/text-preview.e2e.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "playwright": "1.65.2",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

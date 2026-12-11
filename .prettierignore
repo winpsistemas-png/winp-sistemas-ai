@@ -1,0 +1,9 @@
+**/node_modules/
+**/.next/
+**/.vercel/
+**/.wrangler/
+**/package-lock.json
+**/.env*
+**/tests/auth.fixture.local.json
+**/*.sql
+artifacts/

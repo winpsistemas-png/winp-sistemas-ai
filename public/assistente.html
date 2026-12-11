@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Converse com a assistente virtual da Winp Atendimento sobre o projeto e o piloto."
+    />
+    <title>Assistente da Winp Atendimento</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/assistente.css" />
+    <script src="/assistente.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Winp Atendimento, início"
+        ><span class="brand-mark">w<span>.</span></span
+        ><span class="brand-name">winp <b>atendimento</b></span></a
+      >
+      <a
+        class="header-cta"
+        href="https://wa.me/5562993338686?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20o%20Winp%20Atendimento"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Falar com a equipe <span aria-hidden="true">↗</span></a
+      >
+    </header>
+    <main class="assistant-page">
+      <div class="assistant-intro">
+        <p class="eyebrow dark">PRIMEIRO ATENDIMENTO DA WINP</p>
+        <h1>Converse com a IA da Winp.</h1>
+        <p>
+          Ela explica o Winp Atendimento e o piloto assistido. Para proposta, preço ou contratação,
+          encaminha você à equipe.
+        </p>
+      </div>
+      <div class="assistant-layout">
+        <aside class="assistant-aside">
+          <h2>O que posso perguntar?</h2>
+          <ul>
+            <li>Como funciona o atendimento por IA?</li>
+            <li>Quais canais estão previstos?</li>
+            <li>Como participar do piloto?</li>
+          </ul>
+          <p>
+            Este é um canal de teste da própria Winp. O atendimento por WhatsApp, áudio e telefone
+            ainda será ativado e validado.
+          </p>
+          <a
+            href="https://wa.me/5562993338686?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20o%20Winp%20Atendimento"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Continuar com uma pessoa ↗</a
+          >
+        </aside>
+        <section class="assistant-chat" aria-label="Conversa com a assistente da Winp">
+          <div class="demo-chat-head">
+            <span class="demo-avatar">W</span>
+            <div>
+              <strong>Assistente da Winp</strong
+              ><small>IA em teste · equipe humana disponível</small>
+            </div>
+          </div>
+          <div id="messages" class="demo-messages" aria-live="polite"></div>
+          <form id="assistant-form" class="demo-form">
+            <label class="sr-only" for="message">Sua mensagem</label>
+            <input
+              id="message"
+              maxlength="350"
+              placeholder="Pergunte sobre o serviço..."
+              required
+              autocomplete="off"
+            />
+            <button type="submit" aria-label="Enviar mensagem">↗</button>
+          </form>
+        </section>
+      </div>
+      <p class="assistant-notice">
+        Suas mensagens são enviadas à IA para gerar respostas. Não informe dados pessoais ou
+        sigilosos. Esta conversa não realiza cadastro, agendamento nem contratação.
+      </p>
+    </main>
+  </body>
+</html>

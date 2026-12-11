@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: #f2f6f5;
+  --surface: #fff;
+  --ink: #162c29;
+  --muted: #526963;
+  --edge: #cddbd7;
+  --accent: #08614f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101b1a;
+    --surface: #172725;
+    --ink: #e9f5ef;
+    --muted: #a8c1b8;
+    --edge: #344d47;
+    --accent: #81dfbd;
+  }
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", sans-serif;
+}
+aside,
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+}
+a {
+  color: var(--accent);
+}
+a:hover {
+  text-decoration: underline;
+}
+nav a {
+  display: block;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.5rem;
+}
+nav a[aria-current] {
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 700;
+}
+.muted {
+  color: var(--muted);
+}
+input,
+textarea,
+select,
+button {
+  border: 1px solid var(--edge);
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.8rem;
+}
+button {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

@@ -1,0 +1,12 @@
+{
+  "appUrl": "http://127.0.0.1:3000",
+  "supabaseUrl": "http://127.0.0.1:54321",
+  "publicKey": "",
+  "tenantA": "",
+  "tenantB": "",
+  "accounts": {
+    "platform": { "email": "", "password": "" },
+    "admin": { "email": "", "password": "" },
+    "attendant": { "email": "", "password": "" }
+  }
+}
