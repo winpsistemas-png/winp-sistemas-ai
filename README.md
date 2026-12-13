@@ -1,5 +1,7 @@
 # Winp Sistemas AI — Atendimento
 
+[Comando para continuar no trabalho](COMANDO_CHAT_TRABALHO.txt) · [Estado e bloqueios](PROJETO_STATUS.md)
+
 Plataforma multiempresa da Winp para atendimento com IA. O repositório reúne o Worker Cloudflare que atende os canais e o painel Next.js usado pela equipe.
 
 ## Estado do projeto

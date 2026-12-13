@@ -12,7 +12,13 @@
 - A conta não listou zonas. DNS preservado. Os endereços de 11/12 abaixo são históricos.
 
 - Meta criou o app Winp Sistemas AI Atendimento no portfólio WINP AI Systems e confirmou a assinatura automática de messages v27.0. O recebimento de mensagens reais depende das credenciais e da ativação do canal.
-- O painel publicado agora usa POST em /login/entrar e distingue falhas de origem, preenchimento, credenciais, limite e serviço. O login público com sessão ainda precisa ser validado.
+- O painel publicado agora usa POST em /login/entrar e distingue falhas de origem, preenchimento, credenciais, limite e serviço. O Supabase registrou HTTP 400 por credenciais inválidas às 19h22 de Brasília, antes do novo formulário (9238f0d). Nenhuma sessão pública foi confirmada após a atualização. Verificar o POST, os cookies e o acesso à Central sem expor valores.
+
+## Integrações
+
+- [App Meta 1494590928705303](https://developers.facebook.com/apps/1494590928705303/dashboard/?business_id=1477509101156037) no portfólio WINP AI Systems (1477509101156037). A Meta indicava empresa não verificada e app não publicado. Termos da plataforma e da Cloud API aceitos. Não criar outro app.
+- Callback https://winp-atendimento.winpsistemas.workers.dev/api/public/whatsapp/webhook. O GET de verificação funcionou. Falta confirmar o POST assinado, a assinatura da conta empresarial correta e a entrega real.
+- Na Cloudflare, o Worker recebeu SUPABASE_URL, SUPABASE_SECRET_KEY e META_VERIFY_TOKEN. O painel recebeu a configuração pública do Supabase no build e SUPABASE_SECRET_KEY no servidor. Faltam META_APP_SECRET no Worker, META_ACCESS_TOKEN e OPENAI_API_KEY nos serviços que os utilizam. Conferir versões e modelo antes de ativar.
 
 ## Histórico
 
@@ -27,11 +33,11 @@
 
 - Validar login no painel publicado. Configurar credenciais oficiais Meta e OpenAI nos serviços correspondentes antes de ativar o canal.
 
-- Número piloto escolhido: (62) 99333-8686. Concluir verificação do número e vínculo ao canal da Winp.
+- Número piloto escolhido: (62) 99333-8686. A Meta bloqueou o cadastro porque o número pertence a uma conta WhatsApp Business em outro portfólio sem acesso administrativo para a sessão usada. Identificar o administrador e solicitar acesso antes de planejar qualquer migração. Não houve confirmação por SMS nem transferência.
 - Validação real de ponta a ponta (ida e volta) no número piloto: IA, deduplicação, transferência humana e medição de uso/erros.
 - Áudio recebido/respondido, telefonia, monitoramento, backup e critérios comerciais antes de vender a outros clientes.
 - Limpeza do projeto Vercel extra `console`, sujeita à aprovação humana exigida pela CLI.
 
-**Próxima prioridade:** número piloto e infraestrutura de produção; depois texto real de ponta a ponta.
+**Próxima prioridade:** login em produção e acesso ao portfólio do número piloto.
 
 Leia `CONTINUIDADE_PARA_OUTRA_IA.md` para arquitetura, testes e limites do que já funciona.

@@ -1,5 +1,7 @@
 # Runbook de Produção — Piloto Interno da Winp (Etapa 3 + Etapa 4)
 
+> Atualização de 13/12/2026. Consulte [o estado atual](PROJETO_STATUS.md) antes de usar este roteiro histórico. Os dois serviços estão na Cloudflare. Não repetir o provisionamento nem aplicar migrations já executadas.
+
 Este roteiro prepara o ambiente de produção do **Winp Atendimento** separado de `winp-ai-systems-dev` e do **Agenda Sorriso**, sem reutilizar contas, credenciais ou números de outros produtos.
 
 > **Aviso de plano (Opção B escolhida para o piloto interno):** usar uma conta Supabase dedicada à Winp no plano Free é válido **apenas para o piloto interno inicial** (o plano Free pausa projetos após 7 dias de inatividade e não oferece backup automático). Antes de ativar clientes pagantes, migre a organização Winp para **Supabase Pro** e confirme **Vercel Pro** e limites de consumo.

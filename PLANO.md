@@ -1,5 +1,7 @@
 # Winp Atendimento — plano de implantação
 
+> Atualização de 13/12/2026. Consulte [o estado atual](PROJETO_STATUS.md) antes de usar este roteiro histórico. Os dois serviços estão na Cloudflare. Não repetir o provisionamento nem aplicar migrations já executadas.
+
 ## Objetivo
 
 Criar um aplicativo independente, em `atendimento.winp.com.br`, para vender e operar atendimento por IA em empresas de vários setores. Cada empresa terá sua própria configuração, número e dados. A Winp faz a implantação assistida.

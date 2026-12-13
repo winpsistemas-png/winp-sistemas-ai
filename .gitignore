@@ -14,3 +14,6 @@ console/tests/auth.fixture.local.json
 console/.vercel/
 
 /sessoes/
+
+# Notas pessoais locais
+/Winp AI.txt
