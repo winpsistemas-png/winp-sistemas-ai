@@ -11,6 +11,9 @@
 - Supabase configurado nos dois Workers. O webhook em `/api/public/whatsapp/webhook` devolveu o desafio de teste e recusou a consulta sem token. POST ainda indisponível (503). O token de verificação foi definido apenas no Worker de atendimento.
 - A conta não listou zonas. DNS preservado. Os endereços de 11/12 abaixo são históricos.
 
+- Meta criou o app Winp Sistemas AI Atendimento no portfólio WINP AI Systems e confirmou a assinatura automática de messages v27.0. O recebimento de mensagens reais depende das credenciais e da ativação do canal.
+- O painel publicado agora usa POST em /login/entrar e distingue falhas de origem, preenchimento, credenciais, limite e serviço. O login público com sessão ainda precisa ser validado.
+
 ## Histórico
 
 - Assistente web respondeu perguntas reais de teste e explicou corretamente que WhatsApp e telefonia ainda não estão ativos.
@@ -24,7 +27,7 @@
 
 - Validar login no painel publicado. Configurar credenciais oficiais Meta e OpenAI nos serviços correspondentes antes de ativar o canal.
 
-- Número piloto escolhido: (62) 99333-8686. Criar o app Meta próprio da Winp (sem reutilizar Agenda Sorriso) e conectar o número quando o ambiente publicado estiver pronto.
+- Número piloto escolhido: (62) 99333-8686. Concluir verificação do número e vínculo ao canal da Winp.
 - Validação real de ponta a ponta (ida e volta) no número piloto: IA, deduplicação, transferência humana e medição de uso/erros.
 - Áudio recebido/respondido, telefonia, monitoramento, backup e critérios comerciais antes de vender a outros clientes.
 - Limpeza do projeto Vercel extra `console`, sujeita à aprovação humana exigida pela CLI.

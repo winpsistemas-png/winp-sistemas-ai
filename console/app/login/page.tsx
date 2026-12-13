@@ -1,6 +1,15 @@
 import Link from "next/link";
 import { connection } from "@/lib/supabase";
-import { signIn } from "./actions";
+import { PasswordField } from "./password-field";
+
+const errors: Record<string, string> = {
+  credenciais:
+    "O Supabase recusou o e-mail ou a senha. Use a senha do Atendimento e confira se o navegador preencheu outra.",
+  campos: "Preencha o e-mail e a senha do Atendimento.",
+  origem: "Abra o login diretamente no painel e tente novamente.",
+  limite: "Muitas tentativas. Aguarde alguns minutos antes de tentar de novo.",
+  servico: "Não foi possível iniciar a sessão. Tente novamente em instantes.",
+};
 
 export default async function LoginPage({
   searchParams,
@@ -13,7 +22,7 @@ export default async function LoginPage({
       <h1 className="mb-5 text-3xl font-bold">Acesso da equipe</h1>
       <div className="panel mb-4 p-5">
         {connection() ? (
-          <form action={signIn} className="grid gap-3">
+          <form method="post" action="/login/entrar" className="grid gap-3">
             <label htmlFor="email">E-mail</label>
             <input
               id="email"
@@ -23,16 +32,10 @@ export default async function LoginPage({
               maxLength={254}
               required
             />
-            <label htmlFor="password">Senha</label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              maxLength={1024}
-              required
-            />
-            {erro && <p role="alert">Falha ao entrar. Confira as credenciais e tente novamente.</p>}
+            <PasswordField />
+            {erro && (
+              <p role="alert">{Object.hasOwn(errors, erro) ? errors[erro] : errors.servico}</p>
+            )}
             <button type="submit">Entrar</button>
           </form>
         ) : (
