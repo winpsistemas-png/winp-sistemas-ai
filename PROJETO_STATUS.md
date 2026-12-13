@@ -1,16 +1,17 @@
 # Estado do Winp Atendimento
 
-**Data:** 11/12/2026  
+**Data:** 13/12/2026  
 **Status:** em andamento — piloto web ativo; canais oficiais pendentes.
 
-## Publicado
+## Publicado na Cloudflare em 13/12/2026
 
-- Página e assistente web: <https://atendimento.winp.com.br/assistente>
-- Demonstração do painel: <https://app.atendimento.winp.com.br/demo/dashboard>
-- Worker: `winp-atendimento` (Cloudflare)
-- Painel: `winp-atendimento-console` (Vercel)
+- [Assistente](https://winp-atendimento.winpsistemas.workers.dev/assistente) e [status](https://winp-atendimento.winpsistemas.workers.dev/api/status). O chat web respondeu ao teste via Workers AI.
+- [Painel](https://winp-atendimento-console.winpsistemas.workers.dev/login). O formulário e a demonstração retornaram HTTP 200. As rotas de empresa sem sessão redirecionaram para o login.
+- No preview local com Supabase de produção, o administrador acessou o dashboard e a Central e saiu da sessão. Atendimento em piloto e outros três módulos desabilitados.
+- Supabase configurado nos dois Workers. O webhook em `/api/public/whatsapp/webhook` devolveu o desafio de teste e recusou a consulta sem token. POST ainda indisponível (503). O token de verificação foi definido apenas no Worker de atendimento.
+- A conta não listou zonas. DNS preservado. Os endereços de 11/12 abaixo são históricos.
 
-## Confirmado
+## Histórico
 
 - Assistente web respondeu perguntas reais de teste e explicou corretamente que WhatsApp e telefonia ainda não estão ativos.
 - Migração de cadastro de empresa aplicada ao Supabase de desenvolvimento; função e coluna verificadas. Nenhuma empresa real foi criada.
@@ -21,8 +22,8 @@
 
 ## Pendente
 
-- Configurar variáveis na Vercel (`winp-atendimento-console`) e publicar o painel atualizado. O Supabase de produção, as oito migrations, o admin Winp e o tenant `winp` já estão configurados.
-- Configurar variáveis na Vercel (`winp-atendimento-console`) e republicar o painel e o Worker.
+- Validar login no painel publicado. Configurar credenciais oficiais Meta e OpenAI nos serviços correspondentes antes de ativar o canal.
+
 - Número piloto escolhido: (62) 99333-8686. Criar o app Meta próprio da Winp (sem reutilizar Agenda Sorriso) e conectar o número quando o ambiente publicado estiver pronto.
 - Validação real de ponta a ponta (ida e volta) no número piloto: IA, deduplicação, transferência humana e medição de uso/erros.
 - Áudio recebido/respondido, telefonia, monitoramento, backup e critérios comerciais antes de vender a outros clientes.

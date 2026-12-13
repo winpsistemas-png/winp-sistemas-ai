@@ -5,6 +5,7 @@ export default defineConfig({
     name: "winp-atendimento-console",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-11",
+    compatibilityFlags: ["nodejs_compat"],
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",

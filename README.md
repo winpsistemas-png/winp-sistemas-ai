@@ -8,7 +8,7 @@ Plataforma multiempresa da Winp para atendimento com IA. O repositório reúne o
 - O módulo **Atendimento** está marcado como piloto. Agenda, Gestão e Contabilidade permanecem desativados.
 - O número piloto escolhido é **(62) 99333-8686**. A integração real com WhatsApp ainda precisa ser conectada e validada de ponta a ponta.
 - O repositório GitHub é privado. Nenhuma credencial ou segredo de produção deve ser commitado.
-- Em 13/12/2026, o acesso restrito aos Workers `winp-atendimento` e `winp-atendimento-console` foi validado. A conta não listou zonas. O DNS permanece intacto e a publicação do código nos dois Workers está pendente.
+- Em 13/12/2026, o acesso restrito aos Workers `winp-atendimento` e `winp-atendimento-console` foi validado. A conta não listou zonas. O DNS permanece intacto. Os dois Workers estão publicados na Cloudflare. Consulte [o assistente](https://winp-atendimento.winpsistemas.workers.dev/assistente) e [o painel da equipe](https://winp-atendimento-console.winpsistemas.workers.dev/login).
 
 ## Estrutura
 
@@ -32,7 +32,7 @@ Para rodar o painel, siga [`console/README.md`](console/README.md). Configure os
 
 ## Próximos passos
 
-1. Validar uma sessão real da equipe no preview e depois publicar os dois Workers em `winpsistemas.workers.dev`.
+1. Validar a sessão autenticada no endereço público do painel. O login e a saída já foram testados no preview local com o Supabase de produção.
 2. Conectar o número piloto à Meta Cloud API usando segredos armazenados nos serviços de produção.
 3. Validar mensagens reais de ida e volta, deduplicação, transferência humana e registro de uso.
 4. Manter os demais módulos desativados até a validação e aprovação de cada etapa.
