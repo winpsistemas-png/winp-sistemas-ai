@@ -11,14 +11,27 @@
     "test:auth": "node --test tests/auth.e2e.mjs",
     "test:agents": "node --test tests/agents.e2e.mjs",
     "test:knowledge": "node --test tests/knowledge.e2e.mjs",
-    "test:text": "node --test tests/text-preview.e2e.mjs"
+    "test:text": "node --test tests/text-preview.e2e.mjs",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@vinext/cloudflare": "^1.5.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "cf": "^1.1.0",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
+    "vinext": "^1.4.8",
+    "vite": "^8.3.0"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",
@@ -31,5 +44,6 @@
     "playwright": "1.65.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
-  }
+  },
+  "type": "module"
 }

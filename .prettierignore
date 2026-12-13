@@ -7,3 +7,7 @@
 **/tests/auth.fixture.local.json
 **/*.sql
 artifacts/
+console/.cloudflare/
+console/.vinext/
+console/dist/
+console/next-env.d.ts

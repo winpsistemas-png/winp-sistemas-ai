@@ -8,7 +8,7 @@ Plataforma multiempresa da Winp para atendimento com IA. O repositório reúne o
 - O módulo **Atendimento** está marcado como piloto. Agenda, Gestão e Contabilidade permanecem desativados.
 - O número piloto escolhido é **(62) 99333-8686**. A integração real com WhatsApp ainda precisa ser conectada e validada de ponta a ponta.
 - O repositório GitHub é privado. Nenhuma credencial ou segredo de produção deve ser commitado.
-- A conta Cloudflare nova da Winp ainda não tem projetos. Worker, DNS e publicação do painel nessa infraestrutura continuam pendentes.
+- Em 13/12/2026, o acesso restrito aos Workers `winp-atendimento` e `winp-atendimento-console` foi validado. A conta não listou zonas. O DNS permanece intacto e a publicação do código nos dois Workers está pendente.
 
 ## Estrutura
 
@@ -32,7 +32,17 @@ Para rodar o painel, siga [`console/README.md`](console/README.md). Configure os
 
 ## Próximos passos
 
-1. Configurar e publicar o Worker e o painel nas contas da Winp.
+1. Validar uma sessão real da equipe no preview e depois publicar os dois Workers em `winpsistemas.workers.dev`.
 2. Conectar o número piloto à Meta Cloud API usando segredos armazenados nos serviços de produção.
 3. Validar mensagens reais de ida e volta, deduplicação, transferência humana e registro de uso.
 4. Manter os demais módulos desativados até a validação e aprovação de cada etapa.
+
+## Painel na Cloudflare
+
+Em `console/`, defina `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` (chave publicável) no ambiente de build. Execute `npm run build:vinext` e `npm run start:vinext -- --host 127.0.0.1`. Use Node 24.22 ou superior da série 24 para atender ao requisito de `cf`. O build local passou em 24.14.1.
+
+No preview com o Supabase de produção, `/login` exibiu o formulário e `/demo/dashboard` abriu. Sem sessão, `/empresa` e o dashboard com UUID da Winp redirecionaram para `/login`. Para validar o acesso, entre com o administrador, confira a empresa e os módulos e encerre a sessão.
+
+- O Worker usa `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `META_APP_SECRET`, `META_VERIFY_TOKEN`, `META_ACCESS_TOKEN` e `OPENAI_API_KEY` para o fluxo completo.
+- O painel usa `SUPABASE_SECRET_KEY` e `META_ACCESS_TOKEN` no servidor para envio humano e `OPENAI_API_KEY` para prévia de texto. A URL do Supabase pode vir da configuração pública.
+- Ambos leem `META_GRAPH_API_VERSION` e `OPENAI_TEXT_MODEL`. Mantenha segredos fora do build do cliente e do Git.

@@ -44,3 +44,6 @@ next-env.d.ts
 /supabase/.temp/
 /supabase/.branches/
 /tests/auth.fixture.local.json
+/dist/
+.vinext/
+.cloudflare/
