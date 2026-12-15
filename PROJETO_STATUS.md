@@ -1,7 +1,16 @@
 # Estado do Winp Atendimento
 
-**Data:** 13/12/2026  
+**Data:** 15/12/2026  
 **Status:** em andamento — piloto web ativo; canais oficiais pendentes.
+
+## Verificação pública de 15/12/2026
+
+- O assistente respondeu HTTP 200. O status indicou piloto web ativo e WhatsApp, telefonia e chamadas pelo WhatsApp aguardando ativação.
+- O painel em workers.dev exibiu o formulário de login e a demonstração. Sem sessão, a lista de empresas e o dashboard com UUID de teste redirecionaram para o login.
+- O POST vazio em /login/entrar retornou 303 com erro de origem quando o cabeçalho Origin estava ausente e erro de campos com a origem correta. Ambas as respostas indicaram no-store e não gravaram cookies.
+- O Supabase Auth respondeu HTTP 200 na consulta de configurações com a chave publicável. Ainda falta confirmar uma sessão administrativa no painel publicado, abrir a Central e sair.
+- O webhook recusou o GET sem token com HTTP 403. Esse resultado não confirma a entrega de eventos assinados. Ainda falta validar o número piloto, a resposta, a deduplicação, a transferência humana e a medição.
+- A política do token de implantação limita a edição aos dois Workers e vence em 12/01/2027. Nenhum novo deploy ou ajuste de DNS nesta verificação.
 
 ## Publicado na Cloudflare em 13/12/2026
 
