@@ -7,7 +7,7 @@
 
 - Vitrine pública & Winp Atendimento (`winp-atendimento`): <https://winp-atendimento.winpsistemas.workers.dev/> (`/`, `/atendimento`, `/assistente`)
 - Painel operacional (`winp-atendimento-console`): <https://winp-atendimento-console.winpsistemas.workers.dev/login>
-- Banco de produção (Supabase, org `Winp`): `winp-sistemas-prod` (`bhuqwqtlrqvdlkunxrkf`, São Paulo) — migrações `001` a `009`
+- Banco de produção (Supabase, org `Winp`): `winp-sistemas-prod` (`bhuqwqtlrqvdlkunxrkf`, São Paulo) — migrações `001` a `010`
 - Meta App: `Winp Sistemas AI Atendimento` (`1494590928705303`) no portfólio `WINP AI Systems` (`1477509101156037`)
 
 ## Concluído em 16/12/2026
@@ -28,11 +28,11 @@
   - Menu lateral dinâmico por segmento (`Visão Geral`, `Cérebro IA`, `Clientes` com sub-área `Atendimento ao Cliente 24h`, `Financeiro & Faturas`, `Configurações` + módulos condicionais `Produtos & Estoque`, `Documentos & Obrigações`, `Marketing & Conteúdo`).
   - Migração `20261216001000_business_os_core.sql` (`invoices`, `document_requests`, CRM em `contacts`, template `contabilidade` sem estoque e RPC `lookup_customer_invoices_by_phone`).
   - Motor determinístico `src/deterministic-router.ts` para responder 2ª via de fatura e horário **100% por programação (0 tokens de IA)**.
-  - _Pendente aplicar migração `010` no Supabase `winp-sistemas-prod` e rodar `deploy:vinext` para subir ao ar._
+  - Migração `010` aplicada em `winp-sistemas-prod` e painel `winp-atendimento-console` publicado na Cloudflare (atalho externo do Agenda Sorriso ocultado temporariamente do painel).
 
 ## Pendente / Próxima Prioridade
 
-1. **Fase 2 — Atendimento WhatsApp Especializado por Área:** migração `010` (`triage_alerts`), triagem 4 níveis + guardrails anti-alucinação em `src/whatsapp-ai.ts`, Central Inteligente com confirmação de recebimento e alertas via Brevo + Cron Worker.
+1. **Fase 2 — Atendimento WhatsApp Especializado por Área:** migração `011` (`triage_alerts`), triagem 4 níveis + guardrails anti-alucinação em `src/whatsapp-ai.ts` + roteador determinístico conectado ao turno do WhatsApp, Central Inteligente com confirmação de recebimento e alertas via Brevo + Cron Worker.
 2. **Desbloqueio Meta & Segredos:** resolver posse do número `(62) 99333-8686` (ou usar número dedicado) e configurar `META_APP_SECRET`, `META_ACCESS_TOKEN` e `OPENAI_API_KEY` nos Workers Cloudflare.
 3. **Domínio `www.winp.com.br`:** vincular zona DNS na conta Cloudflare da Winp quando pronto para virar o portal principal.
 

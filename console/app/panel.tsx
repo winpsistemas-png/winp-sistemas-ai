@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { agendaSorrisoUrl } from "@/lib/modules";
 import { primaryNavOrder, sections, type PrimarySection, type Section } from "@/lib/sections";
 
 function resolveActivePrimary(section: Section): PrimarySection {
@@ -56,13 +55,7 @@ export function Panel({
             </Link>
           ))}
         </nav>
-        <div className="mt-4 border-t pt-3 text-xs">
-          <p className="muted mb-1 font-medium">Serviço integrado</p>
-          <a href={agendaSorrisoUrl} target="_blank" rel="noreferrer">
-            Abrir Agenda Sorriso ↗
-          </a>
-        </div>
-        <div className="mt-4 text-sm">{session}</div>
+        <div className="mt-5 text-sm">{session}</div>
       </aside>
       <main className="min-w-0 px-1 py-3 md:px-5">
         {demo && <p className="muted mb-3 text-sm font-semibold">Piloto LUCOF · dados fictícios</p>}

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireSession } from "@/lib/access";
 import {
-  agendaSorrisoUrl,
   isModuleStatus,
   isPlatformModuleKey,
   moduleOrder,
@@ -212,17 +211,6 @@ export default async function Companies({
         <p role="status">Template de segmento aplicado à sala modular da empresa.</p>
       )}
       {erro === "saida" && <p role="alert">Falha ao encerrar a sessão. Tente novamente.</p>}
-      <section className="panel mb-4 flex flex-wrap items-center justify-between gap-2 p-4 text-sm">
-        <div>
-          <p className="font-semibold">Agenda Sorriso (serviço separado)</p>
-          <p className="muted text-xs">
-            Acesso externo à operação odontológica independente em agenda.winp.com.br.
-          </p>
-        </div>
-        <a href={agendaSorrisoUrl} target="_blank" rel="noreferrer">
-          Abrir Agenda Sorriso ↗
-        </a>
-      </section>
       <form action={signOut}>
         <button type="submit">Sair</button>
       </form>
