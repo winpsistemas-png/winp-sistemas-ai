@@ -1,19 +1,48 @@
 export const platformModules = {
   atendimento: {
-    name: "Atendimento IA",
-    summary: "WhatsApp, base de conhecimento, agentes e transferência humana",
+    name: "Comunicação & Atendimento IA",
+    category: "Comunicação",
+    summary: "WhatsApp oficial, triagem em 4 níveis, base de conhecimento e transferência humana",
   },
   agenda: {
     name: "Agenda",
-    summary: "Horários, confirmação e Google Calendar (próxima fase modular)",
+    category: "Comunicação",
+    summary: "Horários, profissionais, confirmação e Google Calendar",
+  },
+  financeiro: {
+    name: "Financeiro",
+    category: "Gestão",
+    summary: "Lançamentos a pagar e receber, saldo realizado e saldo previsto",
+  },
+  estoque: {
+    name: "Produtos & Estoque",
+    category: "Gestão",
+    summary: "Catálogo de produtos, SKU, preços, custos e alertas de estoque mínimo",
+  },
+  vendas: {
+    name: "Vendas",
+    category: "Gestão",
+    summary: "Registro comercial integrado ao estoque e ao financeiro",
+  },
+  vitrine: {
+    name: "Vitrine",
+    category: "Gestão",
+    summary: "Exibição de produtos ativos da empresa",
+  },
+  redes_sociais: {
+    name: "Conteúdo & Redes",
+    category: "Gestão",
+    summary: "Rascunhos e planejamento de publicações por canal",
   },
   gestao: {
-    name: "Gestão",
-    summary: "Operação comercial e acompanhamento empresarial (próxima fase modular)",
+    name: "Gestão (legado)",
+    category: "Expansão",
+    summary: "Marcador geral de gestão empresarial da versão anterior",
   },
   contabilidade: {
     name: "Contabilidade",
-    summary: "Rotinas contábeis, obrigações e portal de documentos (próxima fase modular)",
+    category: "Expansão",
+    summary: "Rotinas contábeis, obrigações e portal de documentos",
   },
 } as const;
 
@@ -22,8 +51,13 @@ export type PlatformModuleKey = keyof typeof platformModules;
 export const moduleOrder: PlatformModuleKey[] = [
   "atendimento",
   "agenda",
-  "gestao",
+  "financeiro",
+  "estoque",
+  "vendas",
+  "vitrine",
+  "redes_sociais",
   "contabilidade",
+  "gestao",
 ];
 
 export const moduleStatuses = {
@@ -41,3 +75,9 @@ export function isPlatformModuleKey(value: unknown): value is PlatformModuleKey 
 export function isModuleStatus(value: unknown): value is ModuleStatus {
   return typeof value === "string" && Object.hasOwn(moduleStatuses, value);
 }
+
+export function isModuleEnabled(status: ModuleStatus | undefined): boolean {
+  return status === "active" || status === "pilot";
+}
+
+export const agendaSorrisoUrl = "https://agenda.winp.com.br";

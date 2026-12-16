@@ -32,6 +32,7 @@ test("migration and authorization boundaries", async (t) => {
     "20261210000600_company_provisioning.sql",
     "20261211000700_whatsapp_outbound_and_handoff.sql",
     "20261211000800_platform_modules.sql",
+    "20261216000900_modular_brain.sql",
   ]) {
     await db.exec(
       await readFile(new URL(`../supabase/migrations/${migration}`, import.meta.url), "utf8"),
@@ -512,6 +513,115 @@ test("migration and authorization boundaries", async (t) => {
         await db.query("select action from audit_logs where tenant_id = $1", [provisioned])
       ).rows.map((r) => r.action);
       assert.ok(auditActions.includes("module_agenda_active"));
+    },
+  );
+
+  await t.test(
+    "modular brain: segment templates, area protocols, management RLS and atomic AI proposals",
+    async () => {
+      // Only platform_admin can apply a segment template
+      await as("authenticated", admin);
+      await assert.rejects(db.query("select apply_segment_template($1, 'oficina')", [tenantA]), {
+        code: "42501",
+      });
+
+      await as("authenticated", platform);
+      assert.equal(
+        (await db.query("select apply_segment_template($1, 'oficina') as ok", [tenantA])).rows[0]
+          .ok,
+        true,
+      );
+
+      // Verify segment_slug, enabled modules and initialized protocol on tenantA
+      await as("authenticated", admin);
+      const tenantRow = (
+        await db.query("select segment_slug from tenants where id = $1", [tenantA])
+      ).rows[0];
+      assert.equal(tenantRow.segment_slug, "oficina");
+
+      const enabledModules = (
+        await db.query(
+          "select module_key from tenant_modules where tenant_id = $1 and status = 'active' order by module_key",
+          [tenantA],
+        )
+      ).rows.map((r) => r.module_key);
+      assert.deepEqual(enabledModules, [
+        "agenda",
+        "atendimento",
+        "estoque",
+        "financeiro",
+        "vendas",
+      ]);
+
+      const protocol = (
+        await db.query("select segment_slug, emergency_service_phone from tenant_protocols")
+      ).rows;
+      assert.deepEqual(protocol, [{ segment_slug: "oficina", emergency_service_phone: "193" }]);
+
+      // Create pending AI proposals: one for active module (estoque) and one for disabled module (redes_sociais)
+      const productActionId = (
+        await db.query(
+          `insert into business_actions(tenant_id, requested_by, action_kind, summary, payload)
+           values ($1, $2, 'product', 'Cadastrar Filtro de Oleo', '{"name":"Filtro de Oleo","sku":"FIL-01","price_cents":4500,"stock":10,"min_stock":2}'::jsonb)
+           returning id`,
+          [tenantA, admin],
+        )
+      ).rows[0].id;
+
+      const contentActionId = (
+        await db.query(
+          `insert into business_actions(tenant_id, requested_by, action_kind, summary, payload)
+           values ($1, $2, 'content', 'Post promocional', '{"channel":"Instagram","title":"Revisao","body":"Agende sua revisao"}'::jsonb)
+           returning id`,
+          [tenantA, admin],
+        )
+      ).rows[0].id;
+
+      // Attendant cannot decide business actions or insert products
+      await as("authenticated", attendant);
+      await assert.rejects(
+        db.query("select decide_business_action($1, $2, 'confirm')", [tenantA, productActionId]),
+        { code: "42501" },
+      );
+      await assert.rejects(
+        db.query(
+          "insert into products(tenant_id, name, sku, price_cents) values ($1, 'Teste', 'TST-1', 100)",
+          [tenantA],
+        ),
+        { code: "42501" },
+      );
+
+      // Admin cannot confirm proposal for disabled module (redes_sociais is disabled in 'oficina')
+      await as("authenticated", admin);
+      await assert.rejects(
+        db.query("select decide_business_action($1, $2, 'confirm')", [tenantA, contentActionId]),
+        { code: "42501" },
+      );
+
+      // Confirming valid product proposal atomically creates product and marks action confirmed
+      assert.equal(
+        (
+          await db.query("select decide_business_action($1, $2, 'confirm') as ok", [
+            tenantA,
+            productActionId,
+          ])
+        ).rows[0].ok,
+        true,
+      );
+      const createdProducts = (await db.query("select name, sku, price_cents, stock from products"))
+        .rows;
+      assert.deepEqual(createdProducts, [
+        { name: "Filtro de Oleo", sku: "FIL-01", price_cents: 4500, stock: 10 },
+      ]);
+
+      // Tenant B cannot see Tenant A's products or protocols (attendant belongs to tenantB too, let's check tenantB isolation)
+      await assert.rejects(
+        db.query(
+          "insert into products(tenant_id, name, sku, price_cents) values ($1, 'Invasao', 'INV-1', 100)",
+          [tenantB],
+        ),
+        { code: "42501" },
+      );
     },
   );
 });

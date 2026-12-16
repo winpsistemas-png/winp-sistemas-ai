@@ -14,8 +14,10 @@ import {
 import { Panel, Records } from "@/app/panel";
 import { Agents } from "@/app/empresa/agents";
 import { Central } from "@/app/empresa/central";
+import { Gestao } from "@/app/empresa/gestao";
 import { Integrations } from "@/app/empresa/integrations";
 import { Knowledge } from "@/app/empresa/knowledge";
+import { Protocolo } from "@/app/empresa/protocolo";
 
 async function loadDashboardRecords(
   supabase: Awaited<ReturnType<typeof requireSession>>["supabase"],
@@ -154,6 +156,12 @@ export default async function TenantPage({
     content = <Agents tenant={tenant} agents={agents} canEdit={canEdit} result={resultado} />;
   } else if (section === "conhecimento") {
     content = <Knowledge tenant={tenant} canEdit={canEdit} search={await searchParams} />;
+  } else if (section === "gestao") {
+    const { resultado } = await searchParams;
+    content = <Gestao tenant={tenant} canEdit={canEdit} result={resultado} />;
+  } else if (section === "protocolo") {
+    const { resultado } = await searchParams;
+    content = <Protocolo tenant={tenant} canEdit={canEdit} result={resultado} />;
   } else if (section === "central") {
     content = <Central tenant={tenant} search={await searchParams} />;
   } else if (section === "integracoes") {

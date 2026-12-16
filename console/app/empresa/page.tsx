@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireSession } from "@/lib/access";
 import {
+  agendaSorrisoUrl,
   isModuleStatus,
   isPlatformModuleKey,
   moduleOrder,
@@ -9,21 +10,22 @@ import {
   type ModuleStatus,
   type PlatformModuleKey,
 } from "@/lib/modules";
+import { isSegmentSlug, segmentTemplateOrder, segmentTemplates } from "@/lib/segment-templates";
 import { signOut } from "@/app/login/actions";
-import { updateTenantModule } from "@/app/empresa/module-actions";
+import { applySegmentTemplate, updateTenantModule } from "@/app/empresa/module-actions";
 import { provisionCompany } from "@/app/empresa/provision-action";
 
 export default async function Companies({
   searchParams,
 }: {
-  searchParams: Promise<{ erro?: string; criada?: string; modulo?: string }>;
+  searchParams: Promise<{ erro?: string; criada?: string; modulo?: string; template?: string }>;
 }) {
-  const [{ supabase, userId }, { erro, criada, modulo }] = await Promise.all([
+  const [{ supabase, userId }, { erro, criada, modulo, template }] = await Promise.all([
     requireSession(),
     searchParams,
   ]);
   const [directory, memberships, platform, modulesQuery] = await Promise.all([
-    supabase.from("tenants").select("id,name,code").order("name"),
+    supabase.from("tenants").select("id,name,code,segment_slug").order("name"),
     supabase.from("memberships").select("tenant_id,role").eq("user_id", userId),
     supabase.from("platform_admins").select("user_id").eq("user_id", userId).maybeSingle(),
     supabase.from("tenant_modules").select("tenant_id,module_key,status"),
@@ -51,8 +53,9 @@ export default async function Companies({
       </p>
       {platform.data && <p className="muted mb-3">Super admin · Diretório de empresas</p>}
       <ul className="mb-4 grid gap-3">
-        {directory.data.map(({ id, name, code }) => {
+        {directory.data.map(({ id, name, code, segment_slug }) => {
           const tenantModules = modulesByTenant.get(id);
+          const segmentKey = isSegmentSlug(segment_slug) ? segment_slug : "personalizado";
           const activeSummary = moduleOrder
             .map((key) => {
               const status = tenantModules?.get(key) ?? "disabled";
@@ -75,6 +78,7 @@ export default async function Companies({
                     <span className="font-semibold">{name}</span>
                   )}
                   {code && <span className="muted ml-2 text-xs">({code})</span>}
+                  <span className="muted ml-2 text-xs">· {segmentTemplates[segmentKey].name}</span>
                 </div>
                 <span className="muted text-xs">{activeSummary || "Nenhum módulo habilitado"}</span>
               </div>
@@ -82,8 +86,27 @@ export default async function Companies({
               {platform.data && (
                 <details className="border-t pt-2 text-sm">
                   <summary className="cursor-pointer font-medium">
-                    Gerenciar módulos da empresa
+                    Gerenciar sala modular e segmento
                   </summary>
+                  <form
+                    action={applySegmentTemplate.bind(null, id)}
+                    className="mt-3 flex flex-wrap items-end justify-between gap-2 border-b pb-3"
+                  >
+                    <label className="grid gap-1">
+                      <span className="font-medium">Aplicar template de segmento</span>
+                      <span className="muted text-xs">
+                        Configura automaticamente os módulos da sala e o protocolo inicial da área.
+                      </span>
+                      <select name="template" defaultValue={segmentKey}>
+                        {segmentTemplateOrder.map((tplKey) => (
+                          <option key={tplKey} value={tplKey}>
+                            {segmentTemplates[tplKey].name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <button type="submit">Aplicar template</button>
+                  </form>
                   <div className="mt-3 grid gap-2">
                     {moduleOrder.map((key) => {
                       const currentStatus = tenantModules?.get(key) ?? "disabled";
@@ -173,11 +196,28 @@ export default async function Companies({
       {erro === "modulo" && (
         <p role="alert">Não foi possível atualizar o módulo da empresa. Tente novamente.</p>
       )}
+      {erro === "template" && (
+        <p role="alert">Não foi possível aplicar o template de segmento. Tente novamente.</p>
+      )}
       {criada === "1" && (
         <p role="status">Empresa cadastrada. O responsável já pode entrar no painel.</p>
       )}
       {modulo === "1" && <p role="status">Módulo da empresa atualizado.</p>}
+      {template === "1" && (
+        <p role="status">Template de segmento aplicado à sala modular da empresa.</p>
+      )}
       {erro === "saida" && <p role="alert">Falha ao encerrar a sessão. Tente novamente.</p>}
+      <section className="panel mb-4 flex flex-wrap items-center justify-between gap-2 p-4 text-sm">
+        <div>
+          <p className="font-semibold">Agenda Sorriso (serviço separado)</p>
+          <p className="muted text-xs">
+            Acesso externo à operação odontológica independente em agenda.winp.com.br.
+          </p>
+        </div>
+        <a href={agendaSorrisoUrl} target="_blank" rel="noreferrer">
+          Abrir Agenda Sorriso ↗
+        </a>
+      </section>
       <form action={signOut}>
         <button type="submit">Sair</button>
       </form>

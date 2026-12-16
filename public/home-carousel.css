@@ -1,0 +1,211 @@
+.carousel-hero {
+  min-height: 600px;
+  background: #07191a;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  padding: 64px max(4vw, 24px) 56px;
+}
+
+.carousel-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.carousel-track {
+  min-height: 430px;
+}
+
+.slide {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+  animation: slideFade 0.35s ease;
+}
+
+.slide[hidden] {
+  display: none;
+}
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-copy h1 {
+  font-size: clamp(40px, 4.4vw, 68px);
+  letter-spacing: -3.2px;
+  line-height: 1.08;
+  margin: 0 0 22px;
+  font-weight: 700;
+}
+
+.slide-copy h1 em {
+  color: #c8ef77;
+  font-style: normal;
+}
+
+.slide-card {
+  display: grid;
+  gap: 14px;
+  background: linear-gradient(155deg, #0f2c2d 0%, #0a2021 100%);
+  border: 1px solid #ffffff22;
+  border-radius: 24px;
+  padding: 30px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.slide-card:hover {
+  transform: translateY(-3px);
+  border-color: #c8ef7788;
+}
+
+.slide-badge {
+  display: inline-block;
+  width: fit-content;
+  font:
+    700 12px "DM Sans",
+    sans-serif;
+  color: #102321;
+  background: #c8ef77;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.slide-card strong {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+}
+
+.slide-card p {
+  margin: 0;
+  color: #bdd1cb;
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+.slide-card ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: #dff0e9;
+  font-size: 14px;
+}
+
+.carousel-controls {
+  margin-top: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid #ffffff1a;
+  padding-top: 20px;
+}
+
+.carousel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid #4a6862;
+  background: #0c2526;
+  color: #fff;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.carousel-btn:hover {
+  border-color: #c8ef77;
+  color: #c8ef77;
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.carousel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 0;
+  background: #3d5d58;
+  padding: 0;
+  transition:
+    width 0.2s ease,
+    background 0.2s ease;
+}
+
+.carousel-dot.is-active {
+  width: 34px;
+  background: #c8ef77;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.showcase-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 28px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid #dce6e1;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.showcase-card:hover {
+  transform: translateY(-3px);
+  border-color: #399974;
+  box-shadow: 0 18px 36px #07191a12;
+}
+
+.showcase-card h3 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+
+.showcase-card p {
+  margin: 0;
+  color: #46615d;
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+.showcase-cta {
+  margin-top: 6px;
+  font:
+    700 14px "DM Sans",
+    sans-serif;
+  color: #166a50;
+}
+
+@media (max-width: 960px) {
+  .slide {
+    grid-template-columns: 1fr;
+  }
+}

@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#07191a" />
     <meta
       name="description"
-      content="Winp Atendimento: atendimento por IA para WhatsApp, áudio e telefone. Conheça o piloto assistido para sua empresa."
+      content="Winp Sistemas AI: o cérebro de gestão e comunicação empresarial por IA. Salas modulares, atendimento especializado por área, plantão 24h e demonstrações interativas."
     />
-    <title>Winp Atendimento — sua empresa presente em cada conversa</title>
+    <title>Winp Sistemas AI — o cérebro de gestão e comunicação da sua empresa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,259 +16,345 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
-    <script src="/app.js" defer></script>
+    <link rel="stylesheet" href="/home-carousel.css" />
+    <script src="/home-carousel.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Winp Atendimento, início"
+      <a class="brand" href="/" aria-label="Winp Sistemas AI, início"
         ><span class="brand-mark">w<span>.</span></span
-        ><span class="brand-name">winp <b>atendimento</b></span></a
+        ><span class="brand-name">winp <b>sistemas ai</b></span></a
       >
       <nav aria-label="Navegação principal">
-        <a href="#como-funciona">Como funciona</a><a href="#demonstracao">Demonstração</a
-        ><a href="/assistente.html">IA da Winp</a
-        ><a href="https://app.atendimento.winp.com.br/demo/dashboard">Conhecer o painel</a
-        ><a href="#implantacao">Implantação</a>
+        <a href="#destaques">Destaques</a><a href="#demonstracoes">Demonstrações</a
+        ><a href="/atendimento.html">Winp Atendimento</a><a href="#segmentos">Segmentos</a
+        ><a href="https://winp-atendimento-console.winpsistemas.workers.dev/login">Entrar</a>
       </nav>
       <a
         class="header-cta"
-        href="https://wa.me/5562993338686?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Winp%20Atendimento"
+        href="https://wa.me/5562993338686?text=Ol%C3%A1%2C%20quero%20conhecer%20a%20Winp%20Sistemas%20AI"
         target="_blank"
         rel="noopener noreferrer"
-        >Conversar com a Winp <span aria-hidden="true">↗</span></a
+        >Falar com a Winp <span aria-hidden="true">↗</span></a
       >
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="hero-title">
+      <section id="destaques" class="carousel-hero" aria-label="Destaques da Winp Sistemas AI">
         <div class="hero-glow" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> Um novo jeito de atender</p>
-          <h1 id="hero-title">Toda conversa merece <em>uma boa resposta.</em></h1>
-          <p class="hero-lede">
-            Atendimento por IA pensado para o jeito da sua empresa: responde mensagens, entende
-            áudios e encaminha o que precisa de uma pessoa. WhatsApp e telefone em uma operação
-            acompanhada pela Winp.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="/assistente.html"
-              >Conversar com a IA da Winp <span aria-hidden="true">↗</span></a
-            ><a
-              class="button button-ghost"
-              href="https://app.atendimento.winp.com.br/demo/dashboard"
-              >Conhecer o painel <span aria-hidden="true">↗</span></a
-            >
+        <div class="carousel-shell" data-carousel>
+          <div class="carousel-track">
+            <article class="slide is-active" data-slide="0">
+              <div class="slide-copy">
+                <p class="eyebrow"><span class="status-dot"></span> Destaque 01 · Comunicação IA</p>
+                <h1>Winp Atendimento: <em>toda conversa respondida.</em></h1>
+                <p class="hero-lede">
+                  Atendimento por IA especializado na área da sua empresa — responde mensagens,
+                  interpreta urgências em 4 níveis, aciona o plantão e transfere para sua equipe com
+                  contexto.
+                </p>
+                <div class="hero-actions">
+                  <a class="button button-primary" href="/atendimento.html"
+                    >Conhecer o Winp Atendimento <span aria-hidden="true">↗</span></a
+                  >
+                  <a class="button button-ghost" href="/assistente.html"
+                    >Testar IA da Winp agora <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+              <a
+                class="slide-card"
+                href="/atendimento.html"
+                aria-label="Abrir página Winp Atendimento"
+              >
+                <span class="slide-badge">Clique para explorar o serviço ↗</span>
+                <strong>Atendimento 24h por WhatsApp e Web</strong>
+                <p>
+                  Base de conhecimento confirmada, protocolo aprovado pelo profissional da área e
+                  pausa automática quando um humano assume.
+                </p>
+                <ul>
+                  <li>Demonstração interativa por setor</li>
+                  <li>Triagem Normal, Moderada, Urgente e Emergência</li>
+                  <li>Implantação assistida pela equipe Winp</li>
+                </ul>
+              </a>
+            </article>
+
+            <article class="slide" data-slide="1" hidden>
+              <div class="slide-copy">
+                <p class="eyebrow">
+                  <span class="status-dot"></span> Destaque 02 · Cérebro Modular
+                </p>
+                <h1>Um único cérebro para <em>gerenciar sua operação.</em></h1>
+                <p class="hero-lede">
+                  Financeiro, produtos, estoque, vendas e conteúdo em salas modulares sob medida. A
+                  IA analisa os dados reais da sua sala e prepara propostas que você revisa e
+                  confirma antes de aplicar.
+                </p>
+                <div class="hero-actions">
+                  <a
+                    class="button button-primary"
+                    href="https://winp-atendimento-console.winpsistemas.workers.dev/demo/gestao"
+                    >Ver demonstração de Gestão <span aria-hidden="true">↗</span></a
+                  >
+                  <a
+                    class="button button-ghost"
+                    href="https://winp-atendimento-console.winpsistemas.workers.dev/login"
+                    >Entrar no painel <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+              <a
+                class="slide-card"
+                href="https://winp-atendimento-console.winpsistemas.workers.dev/demo/gestao"
+                aria-label="Abrir demonstração de Gestão"
+              >
+                <span class="slide-badge">Sala Modular · Gestão &amp; IA ↗</span>
+                <strong>Controle real com confirmação humana</strong>
+                <p>
+                  Cada empresa ativa apenas os módulos que precisa, com isolamento total de dados no
+                  banco e trilha de auditoria.
+                </p>
+                <ul>
+                  <li>Saldo realizado, a receber e a pagar</li>
+                  <li>Alertas de estoque mínimo e catálogo por SKU</li>
+                  <li>Aprovação em 1 clique para sugestões da IA</li>
+                </ul>
+              </a>
+            </article>
+
+            <article class="slide" data-slide="2" hidden>
+              <div class="slide-copy">
+                <p class="eyebrow"><span class="status-dot"></span> Destaque 03 · Especialização</p>
+                <h1>Protocolo e plantão <em>para qualquer segmento.</em></h1>
+                <p class="hero-lede">
+                  Em vez de um sistema diferente para cada ramo, a Winp combina templates prontos
+                  (Saúde, Oficina, Comércio, Farmácia) com as regras aprovadas pelo profissional
+                  responsável.
+                </p>
+                <div class="hero-actions">
+                  <a
+                    class="button button-primary"
+                    href="https://winp-atendimento-console.winpsistemas.workers.dev/demo/protocolo"
+                    >Ver Protocolo &amp; Plantão <span aria-hidden="true">↗</span></a
+                  >
+                  <a class="button button-ghost" href="#segmentos"
+                    >Explorar segmentos <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+              <a
+                class="slide-card"
+                href="https://winp-atendimento-console.winpsistemas.workers.dev/demo/protocolo"
+                aria-label="Abrir demonstração de Protocolo e Plantão"
+              >
+                <span class="slide-badge">Segurança operacional 24h ↗</span>
+                <strong>Plantão principal, secundário e emergência</strong>
+                <p>
+                  Termos proibidos bloqueados na IA, confirmação de recebimento dos alertas e
+                  escalonamento automático fora do horário comercial.
+                </p>
+                <ul>
+                  <li>4 níveis claros de criticidade</li>
+                  <li>Revisão e aprovação pelo profissional da área</li>
+                  <li>Serviço de emergência de referência imediato</li>
+                </ul>
+              </a>
+            </article>
+
+            <article class="slide" data-slide="3" hidden>
+              <div class="slide-copy">
+                <p class="eyebrow"><span class="status-dot"></span> Destaque 04 · Ecossistema</p>
+                <h1>Agenda Sorriso: <em>gestão para clínicas.</em></h1>
+                <p class="hero-lede">
+                  Nossa solução dedicada para clínicas odontológicas — acessível diretamente pelo
+                  ecossistema Winp, com agenda inteligente, demonstração temporária e teste gratuito
+                  de 14 dias.
+                </p>
+                <div class="hero-actions">
+                  <a
+                    class="button button-primary"
+                    href="https://agenda.winp.com.br/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Abrir Agenda Sorriso <span aria-hidden="true">↗</span></a
+                  >
+                  <a class="button button-ghost" href="/atendimento.html"
+                    >Ver Winp Atendimento <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+              <a
+                class="slide-card"
+                href="https://agenda.winp.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir Agenda Sorriso"
+              >
+                <span class="slide-badge">Serviço dedicado · agenda.winp.com.br ↗</span>
+                <strong>Agendamento odontológico inteligente</strong>
+                <p>
+                  Operação independente integrada ao ecossistema Winp para clínicas que desejam
+                  começar imediatamente.
+                </p>
+                <ul>
+                  <li>Agenda por profissional e prevenção de conflitos</li>
+                  <li>Demonstração interativa sem cadastro</li>
+                  <li>Integração preparada para Google Agenda</li>
+                </ul>
+              </a>
+            </article>
           </div>
-          <p class="hero-note">
-            Atendimento personalizado · Implantação assistida · Para diferentes setores
-          </p>
-        </div>
-        <div class="hero-visual" aria-label="Exemplo visual de uma conversa de atendimento">
-          <div class="ambient ambient-one"></div>
-          <div class="ambient ambient-two"></div>
-          <div class="conversation-card">
-            <div class="conversation-top">
-              <div class="avatar">W</div>
-              <div>
-                <strong>Winp Atendimento</strong><small><i></i> Assistente disponível</small>
-              </div>
-              <span class="more">•••</span>
+
+          <div class="carousel-controls" aria-label="Controles do banner">
+            <button type="button" class="carousel-btn" data-prev aria-label="Slide anterior">
+              ←
+            </button>
+            <div class="carousel-dots" role="tablist" aria-label="Selecionar destaque">
+              <button
+                type="button"
+                class="carousel-dot is-active"
+                data-dot="0"
+                aria-label="Slide 1: Winp Atendimento"
+              ></button>
+              <button
+                type="button"
+                class="carousel-dot"
+                data-dot="1"
+                aria-label="Slide 2: Cérebro de Gestão Modular"
+              ></button>
+              <button
+                type="button"
+                class="carousel-dot"
+                data-dot="2"
+                aria-label="Slide 3: Protocolo e Plantão 24h"
+              ></button>
+              <button
+                type="button"
+                class="carousel-dot"
+                data-dot="3"
+                aria-label="Slide 4: Agenda Sorriso"
+              ></button>
             </div>
-            <div class="conversation-body">
-              <span class="time-label">Hoje, 10:42</span>
-              <div class="bubble bubble-customer">Olá! Vocês podem me ajudar com uma dúvida?</div>
-              <div class="bubble bubble-agent">
-                Claro! Me conte o que você precisa e eu encontro o melhor caminho para ajudar. ✦
-              </div>
-              <div class="voice-chip">
-                <span class="play-icon">▶</span><span class="wave">▂▅▃▆▂▇▅▂▅▃▆▂</span
-                ><span>0:08</span>
-              </div>
-              <div class="bubble bubble-agent">
-                Entendi seu áudio. Vou verificar as informações da sua empresa para responder com
-                precisão.
-              </div>
-            </div>
-            <div class="conversation-compose">
-              <span>Escreva sua mensagem...</span><span>↗</span>
-            </div>
-          </div>
-          <div class="floating-tag floating-tag-one">
-            <span>✦</span>
-            <div><b>Seu jeito de atender</b><small>Conhecimento e regras da empresa</small></div>
-          </div>
-          <div class="floating-tag floating-tag-two">
-            <span>↗</span>
-            <div><b>Humano quando precisa</b><small>Transferência com contexto</small></div>
+            <button type="button" class="carousel-btn" data-next aria-label="Próximo slide">
+              →
+            </button>
           </div>
         </div>
       </section>
 
-      <section class="trust-strip" aria-label="Canais">
-        <span>UMA EXPERIÊNCIA, VÁRIOS CANAIS</span>
-        <div><b>💬</b> Mensagens</div>
-        <div><b>◖))</b> Áudios</div>
-        <div><b>☎</b> Chamadas</div>
-        <div><b>↗</b> Equipe humana</div>
+      <section class="trust-strip" aria-label="Módulos do Cérebro Winp">
+        <span>UM CÉREBRO, VÁRIOS MÓDULOS</span>
+        <div><b>✦</b> Comunicação IA</div>
+        <div><b>▤</b> Gestão &amp; Financeiro</div>
+        <div><b>◫</b> Estoque &amp; Vendas</div>
+        <div><b>⚑</b> Plantão 24h</div>
       </section>
 
-      <section id="como-funciona" class="section how">
+      <section id="demonstracoes" class="section how">
         <div class="section-heading">
-          <p class="eyebrow dark">COMO FUNCIONA</p>
-          <h2>Um atendimento que acompanha a conversa.</h2>
+          <p class="eyebrow dark">DEMONSTRAÇÕES SEM LOGIN</p>
+          <h2>Experimente cada serviço antes de entrar.</h2>
           <p>
-            A IA conhece as informações aprovadas pela empresa e sabe quando chamar alguém da
-            equipe. A configuração é feita para cada operação.
+            Escolha abaixo o módulo que deseja conhecer. As demonstrações usam dados fictícios para
+            você visualizar a plataforma na prática.
           </p>
         </div>
-        <div class="feature-grid">
-          <article class="feature">
-            <span class="feature-number">01 /</span>
-            <div class="feature-icon">⌕</div>
-            <h3>Entende o pedido</h3>
-            <p>Identifica o assunto da mensagem ou do áudio e reúne o contexto da conversa.</p>
-          </article>
-          <article class="feature">
-            <span class="feature-number">02 /</span>
-            <div class="feature-icon">✦</div>
-            <h3>Responde com clareza</h3>
-            <p>Usa respostas e regras aprovadas, no formato adequado para cada canal.</p>
-          </article>
-          <article class="feature">
-            <span class="feature-number">03 /</span>
-            <div class="feature-icon">↗</div>
-            <h3>Chama sua equipe</h3>
-            <p>Transfere casos delicados, dúvidas sem resposta ou pedidos que exigem uma pessoa.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="channel-section">
-        <div class="channel-copy">
-          <p class="eyebrow">FEITO PARA A ROTINA REAL</p>
-          <h2>Cliente escreve, fala ou liga. A conversa continua.</h2>
-          <p>
-            O projeto combina canais de mensagem e voz em uma experiência coerente. Cada canal é
-            habilitado após configurar a conta da empresa, testar o número e validar os custos de
-            operação.
-          </p>
-          <a href="#implantacao" class="text-link">Veja como começar <span>↗</span></a>
-        </div>
-        <div class="channel-stack">
-          <div>
-            <span class="channel-symbol">Aa</span>
-            <div>
-              <strong>Texto com texto</strong
-              ><small>Respostas objetivas, histórico e contexto.</small>
-            </div>
-            <span>01</span>
-          </div>
-          <div>
-            <span class="channel-symbol">◖))</span>
-            <div>
-              <strong>Áudio com áudio</strong><small>Escuta, entendimento e resposta falada.</small>
-            </div>
-            <span>02</span>
-          </div>
-          <div>
-            <span class="channel-symbol">☎</span>
-            <div>
-              <strong>Voz em tempo real</strong
-              ><small>Atendimento de chamadas conforme o canal habilitado.</small>
-            </div>
-            <span>03</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="demonstracao" class="section demo-section">
-        <div class="section-heading centered">
-          <p class="eyebrow dark">EXPERIMENTE A IDEIA</p>
-          <h2>Veja uma conversa acontecer.</h2>
-          <p>
-            Escolha um setor e envie uma mensagem. Esta demonstração usa IA com dados fictícios, sem
-            conexão com WhatsApp ou telefone.
-          </p>
-        </div>
-        <div class="demo-shell">
-          <div class="demo-aside">
-            <span class="demo-label">DEMONSTRAÇÃO INTERATIVA</span>
-            <h3>Adapte ao seu negócio.</h3>
+        <div class="showcase-grid">
+          <a class="showcase-card" href="/atendimento.html">
+            <span class="feature-number">01 / COMUNICAÇÃO</span>
+            <h3>Winp Atendimento</h3>
             <p>
-              O exemplo muda conforme o setor. Em uma implantação real, usamos as informações,
-              limites e fluxo de atendimento da sua empresa.
+              Página completa do serviço de atendimento por IA, canais previstos e demonstração
+              interativa por setores.
             </p>
-            <label for="sector">Escolha um setor</label
-            ><select id="sector">
-              <option value="loja">Loja e comércio</option>
-              <option value="servicos">Serviços</option>
-              <option value="clinica">Clínica e saúde</option>
-              <option value="imobiliaria">Imobiliária</option>
-            </select>
-            <div class="demo-disclaimer">
-              ✦ Mensagens enviadas à IA para gerar respostas. Não informe dados pessoais. Empresas e
-              dados são fictícios.
-            </div>
-          </div>
-          <div class="demo-chat">
-            <div class="demo-chat-head">
-              <span class="demo-avatar">W</span>
-              <div><strong>Assistente da empresa</strong><small>Demonstração</small></div>
-              <span class="demo-online"></span>
-            </div>
-            <div id="messages" class="demo-messages" aria-live="polite"></div>
-            <form id="demo-form" class="demo-form">
-              <label class="sr-only" for="message">Sua mensagem</label
-              ><input
-                id="message"
-                name="message"
-                maxlength="240"
-                placeholder="Escreva uma pergunta..."
-                required
-                autocomplete="off"
-              /><button type="submit" aria-label="Enviar mensagem">↗</button>
-            </form>
-          </div>
+            <span class="showcase-cta">Abrir Winp Atendimento ↗</span>
+          </a>
+          <a class="showcase-card" href="/assistente.html">
+            <span class="feature-number">02 / IA AO VIVO</span>
+            <h3>Assistente da Winp</h3>
+            <p>
+              Converse diretamente com a IA pública da Winp para tirar dúvidas sobre o projeto e a
+              implantação assistida.
+            </p>
+            <span class="showcase-cta">Conversar com a IA ↗</span>
+          </a>
+          <a
+            class="showcase-card"
+            href="https://winp-atendimento-console.winpsistemas.workers.dev/demo/gestao"
+          >
+            <span class="feature-number">03 / CÉREBRO MODULAR</span>
+            <h3>Painel de Gestão &amp; Protocolo</h3>
+            <p>
+              Explore o painel demonstrativo com Financeiro, Estoque, Protocolo em 4 níveis, Central
+              e Agentes.
+            </p>
+            <span class="showcase-cta">Abrir painel demo ↗</span>
+          </a>
+          <a
+            class="showcase-card"
+            href="https://agenda.winp.com.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="feature-number">04 / SERVIÇO DEDICADO</span>
+            <h3>Agenda Sorriso</h3>
+            <p>
+              Acesse a plataforma odontológica independente do ecossistema Winp em
+              agenda.winp.com.br.
+            </p>
+            <span class="showcase-cta">Abrir Agenda Sorriso ↗</span>
+          </a>
         </div>
       </section>
 
-      <section id="implantacao" class="section start-section">
+      <section id="segmentos" class="section start-section">
         <div>
-          <p class="eyebrow">PILOTO ASSISTIDO</p>
-          <h2>Começamos pelo atendimento da sua empresa.</h2>
+          <p class="eyebrow">UM SISTEMA, VÁRIOS SEGMENTOS</p>
+          <h2>Especializado na sua área, sem começar do zero.</h2>
           <p>
-            Mapeamos as perguntas frequentes, definimos quando a IA pode responder e quando deve
-            transferir para uma pessoa. Depois, conectamos e testamos os canais escolhidos com sua
-            equipe.
+            Na Winp Sistemas AI, cada empresa entra como uma sala isolada. Aplicamos o template do
+            seu segmento, ajustamos o protocolo com o profissional responsável e liberamos apenas os
+            módulos que fazem sentido para a sua rotina.
           </p>
           <ul>
-            <li>Configuração individual para cada empresa</li>
-            <li>Teste antes de atender clientes reais</li>
-            <li>Acompanhamento da operação e ajustes</li>
+            <li>Saúde e Clínicas — triagem segura, agenda e financeiro</li>
+            <li>Oficinas e Serviços Técnicos — orçamento assistido, estoque e plantão</li>
+            <li>Comércio e Farmácias — catálogo, vendas, vitrine e atendimento 24h</li>
           </ul>
         </div>
         <div class="start-card">
-          <span>01</span>
-          <h3>Conte como sua empresa atende hoje.</h3>
+          <span>WINP IA</span>
+          <h3>Já tem acesso à sua empresa?</h3>
           <p>
-            A Winp avalia o fluxo, os canais e o volume esperado para montar a proposta do piloto.
+            Entre no painel da Winp Sistemas AI para gerenciar módulos, protocolos, estoque,
+            financeiro e atendimentos.
           </p>
           <a
             class="button button-primary"
-            href="https://wa.me/5562993338686?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20piloto%20do%20Winp%20Atendimento%20para%20minha%20empresa"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Falar sobre meu projeto <span>↗</span></a
-          ><small>Você será direcionado ao WhatsApp comercial da Winp.</small>
+            href="https://winp-atendimento-console.winpsistemas.workers.dev/login"
+            >Entrar no Cérebro Winp <span>↗</span></a
+          >
+          <small>
+            Quer implantar na sua empresa?
+            <a
+              href="https://wa.me/5562993338686?text=Ol%C3%A1%2C%20quero%20implantar%20a%20Winp%20Sistemas%20AI%20na%20minha%20empresa"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Fale no WhatsApp da Winp</a
+            >.
+          </small>
         </div>
       </section>
     </main>
+
     <footer>
       <div class="footer-brand">
         <span class="brand-mark">w<span>.</span></span>
-        <div><strong>Winp Atendimento</strong><small>Um produto da Winp</small></div>
+        <div><strong>Winp Sistemas AI</strong><small>Cérebro de gestão e comunicação</small></div>
       </div>
-      <p>Atendimento com tecnologia e atenção ao que importa.</p>
+      <p>Plataforma modular para empresas — atendimento, gestão e operação em um só lugar.</p>
       <span>© 2026 Winp</span>
     </footer>
   </body>

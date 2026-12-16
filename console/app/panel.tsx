@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { agendaSorrisoUrl } from "@/lib/modules";
 import { sections, type Section } from "@/lib/sections";
 
 export function Panel({
@@ -19,7 +20,7 @@ export function Panel({
   return (
     <div className="mx-auto grid min-h-screen max-w-[88rem] gap-5 p-4 md:grid-cols-[14rem_minmax(0,1fr)] md:p-6">
       <aside className="self-start p-4">
-        <p className="text-xl font-extrabold tracking-tight">Winp Atendimento</p>
+        <p className="text-xl font-extrabold tracking-tight">Winp Sistemas AI</p>
         <p className="muted mb-4 mt-1 text-sm">{company}</p>
         <nav aria-label="Área de trabalho" className="flex flex-wrap gap-1 md:block">
           {Object.entries(sections).map(([key, item]) => (
@@ -32,7 +33,13 @@ export function Panel({
             </Link>
           ))}
         </nav>
-        <div className="mt-5 text-sm">{session}</div>
+        <div className="mt-4 border-t pt-3 text-xs">
+          <p className="muted mb-1 font-medium">Serviço integrado</p>
+          <a href={agendaSorrisoUrl} target="_blank" rel="noreferrer">
+            Abrir Agenda Sorriso ↗
+          </a>
+        </div>
+        <div className="mt-4 text-sm">{session}</div>
       </aside>
       <main className="min-w-0 px-1 py-3 md:px-5">
         {demo && <p className="muted mb-3 text-sm font-semibold">Piloto LUCOF · dados fictícios</p>}

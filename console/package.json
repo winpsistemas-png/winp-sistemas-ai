@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/rls.test.mjs tests/text-response.test.mjs tests/meta-whatsapp.test.mjs",
+    "test": "node --test tests/rls.test.mjs tests/text-response.test.mjs tests/meta-whatsapp.test.mjs tests/brain-ai.test.mjs",
     "test:auth": "node --test tests/auth.e2e.mjs",
     "test:agents": "node --test tests/agents.e2e.mjs",
     "test:knowledge": "node --test tests/knowledge.e2e.mjs",
