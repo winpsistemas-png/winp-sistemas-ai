@@ -1,6 +1,17 @@
 import Link from "next/link";
 import { isUuid, requireSession } from "@/lib/access";
-import { sendHumanReply, updateConversationStatus } from "./central-actions";
+import {
+  acknowledgeTriageAlert,
+  sendHumanReply,
+  updateConversationStatus,
+} from "./central-actions";
+
+const triageLabels: Record<string, string> = {
+  normal: "🟢 Normal",
+  moderate: "🟡 Moderado",
+  urgent: "🟠 Urgente",
+  emergency: "🔴 Emergência",
+};
 
 const statusLabels: Record<string, string> = {
   waiting: "Aguardando",
@@ -47,9 +58,20 @@ type CentralSearch = {
 interface ConversationRow {
   id: string;
   status: string;
+  triage_level: string;
+  ai_summary: string | null;
   handoff_reason: string | null;
   last_message_at: string;
   contact: { display_name: string; phone: string | null } | null;
+}
+
+interface TriageAlertRow {
+  id: string;
+  conversation_id: string;
+  severity: string;
+  summary: string;
+  notified_contact: string;
+  created_at: string;
 }
 
 interface MessageRow {
@@ -72,7 +94,9 @@ export async function Central({ tenant, search }: { tenant: string; search: Cent
 
   let query = supabase
     .from("conversations")
-    .select("id,status,handoff_reason,last_message_at,contact:contacts(display_name,phone)")
+    .select(
+      "id,status,triage_level,ai_summary,handoff_reason,last_message_at,contact:contacts(display_name,phone)",
+    )
     .eq("tenant_id", tenant)
     .order("last_message_at", { ascending: false })
     .order("id", { ascending: false })
@@ -82,12 +106,24 @@ export async function Central({ tenant, search }: { tenant: string; search: Cent
     query = query.eq("status", statusFilter);
   }
 
-  const { data: rawConversations, error } = await query;
+  const [{ data: rawConversations, error }, alertsRes] = await Promise.all([
+    query,
+    supabase
+      .from("triage_alerts")
+      .select("id,conversation_id,severity,summary,notified_contact,created_at")
+      .eq("tenant_id", tenant)
+      .is("acknowledged_at", null)
+      .order("created_at", { ascending: false })
+      .limit(20),
+  ]);
   if (error) throw new Error("Falha ao consultar conversas.");
+  const openAlerts: TriageAlertRow[] = alertsRes.error ? [] : (alertsRes.data ?? []);
 
   const conversations: ConversationRow[] = (rawConversations ?? []).map((item) => ({
     id: item.id,
     status: item.status,
+    triage_level: item.triage_level ?? "normal",
+    ai_summary: item.ai_summary ?? null,
     handoff_reason: item.handoff_reason,
     last_message_at: item.last_message_at,
     contact: item.contact as unknown as { display_name: string; phone: string | null } | null,
@@ -142,6 +178,37 @@ export async function Central({ tenant, search }: { tenant: string; search: Cent
       </nav>
 
       {search.resultado === "status_salvo" && <p role="status">Situação da conversa atualizada.</p>}
+      {search.resultado === "alerta_confirmado" && (
+        <p role="status">Recebimento do alerta de plantão confirmado pela equipe.</p>
+      )}
+      {openAlerts.length > 0 && (
+        <section className="panel grid gap-3 p-4" aria-label="Alertas de plantão pendentes">
+          <h2 className="text-base font-semibold">
+            Alertas de plantão aguardando confirmação ({openAlerts.length})
+          </h2>
+          <ul className="grid gap-2 text-sm">
+            {openAlerts.map((alert) => (
+              <li
+                key={alert.id}
+                className="flex flex-wrap items-center justify-between gap-2 border-t pt-2"
+              >
+                <div>
+                  <p className="font-semibold">
+                    {triageLabels[alert.severity] ?? alert.severity} — {alert.summary}
+                  </p>
+                  <p className="muted text-xs">
+                    Acionado: {alert.notified_contact || "Equipe de plantão"} ·{" "}
+                    {dateFormatter.format(new Date(alert.created_at))}
+                  </p>
+                </div>
+                <form action={acknowledgeTriageAlert.bind(null, tenant, alert.id)}>
+                  <button type="submit">Confirmar recebimento</button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {search.resultado === "enviada" && (
         <p role="status">Resposta gravada e enviada pelo canal oficial.</p>
       )}
@@ -179,7 +246,8 @@ export async function Central({ tenant, search }: { tenant: string; search: Cent
                     className="block"
                   >
                     <p className="font-semibold">{item.contact?.display_name ?? "Contato"}</p>
-                    <p className="muted mt-1 text-sm">
+                    <p className="muted mt-1 text-xs">
+                      {triageLabels[item.triage_level] ?? item.triage_level} ·{" "}
                       {statusLabels[item.status] ?? item.status} ·{" "}
                       {dateFormatter.format(new Date(item.last_message_at))}
                     </p>
@@ -201,8 +269,14 @@ export async function Central({ tenant, search }: { tenant: string; search: Cent
                   </h2>
                   <p className="muted text-sm">
                     {selected.contact?.phone ? `WhatsApp: ${selected.contact.phone} · ` : ""}
-                    Situação: {statusLabels[selected.status] ?? selected.status}
+                    {triageLabels[selected.triage_level] ?? selected.triage_level} · Situação:{" "}
+                    {statusLabels[selected.status] ?? selected.status}
                   </p>
+                  {selected.ai_summary && (
+                    <p className="mt-1 text-sm">
+                      <strong>Resumo para a equipe:</strong> {selected.ai_summary}
+                    </p>
+                  )}
                   {selected.handoff_reason && (
                     <p className="mt-1 text-sm">
                       Motivo do encaminhamento: {selected.handoff_reason}

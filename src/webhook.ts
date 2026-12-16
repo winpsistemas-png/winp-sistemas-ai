@@ -1,3 +1,4 @@
+import { tryDeterministicReply, type CustomerInvoiceRecord } from "./deterministic-router.ts";
 import { sendWhatsAppText } from "./meta-client.ts";
 import {
   defaultOpenAiModel,
@@ -5,6 +6,8 @@ import {
   type AgentContext,
   type ConversationTurn,
   type KnowledgeContextItem,
+  type ProtocolContext,
+  type TriageLevel,
 } from "./whatsapp-ai.ts";
 
 export interface MetaEnvelope {
@@ -134,6 +137,8 @@ interface PreparedOutboundTurn extends PreparedTurnBase {
   agent?: AgentContext;
   knowledge?: KnowledgeContextItem[];
   history?: ConversationTurn[];
+  protocol?: ProtocolContext | null;
+  open_invoices?: CustomerInvoiceRecord[];
 }
 
 function supabaseOrigin(value: string | undefined): string | null {
@@ -195,8 +200,27 @@ async function processPreparedTurn(
   let auditAction: string | null = null;
   let inputTokens = 0;
   let outputTokens = 0;
+  let triageLevel: TriageLevel = "normal";
+  let aiSummary: string | null = null;
+  let createAlert = false;
+  let notifiedContact: string | null = null;
 
-  if (turn.action === "handoff") {
+  // Codigo Primeiro (0 tokens de IA): resolve faturas/2a via e horario por programacao
+  const deterministic = tryDeterministicReply({
+    tenantName: turn.tenant_name,
+    customerMessage: inboundText,
+    businessHours: turn.protocol?.business_hours,
+    openInvoices: turn.open_invoices,
+  });
+
+  if (deterministic) {
+    senderType = "system";
+    replyText = deterministic.reply;
+    nextStatus = "ai";
+    handoffReason = null;
+    auditAction = `whatsapp_deterministic_${deterministic.intent}`;
+    aiSummary = `Respondido por programação (${deterministic.intent}) sem gasto de IA.`;
+  } else if (turn.action === "handoff") {
     auditAction = `whatsapp_auto_handoff_${turn.reason ?? "default"}`;
   } else if (turn.action === "respond" && turn.agent) {
     if (!target.openaiApiKey?.trim()) {
@@ -211,10 +235,22 @@ async function processPreparedTurn(
         knowledge: turn.knowledge ?? [],
         history: turn.history ?? [],
         customerMessage: inboundText,
+        protocol: turn.protocol ?? null,
         transport,
       });
       inputTokens = aiResult.inputTokens;
       outputTokens = aiResult.outputTokens;
+      triageLevel = aiResult.severity;
+      aiSummary = aiResult.summary || null;
+
+      if (triageLevel === "moderate") {
+        createAlert = true;
+        notifiedContact = turn.protocol?.secondary_contact_name || "Plantão secundário";
+      } else if (triageLevel === "urgent" || triageLevel === "emergency") {
+        createAlert = true;
+        notifiedContact = turn.protocol?.primary_contact_name || "Plantão principal";
+      }
+
       if (aiResult.kind === "answer") {
         senderType = "ai";
         replyText = aiResult.reply;
@@ -222,7 +258,10 @@ async function processPreparedTurn(
         handoffReason = null;
       } else {
         senderType = "system";
-        replyText = turn.handoff_message;
+        replyText =
+          aiResult.kind === "handoff" && aiResult.emergencyReply
+            ? aiResult.emergencyReply
+            : turn.handoff_message;
         nextStatus = "human";
         handoffReason = aiResult.reason;
         auditAction =
@@ -278,6 +317,10 @@ async function processPreparedTurn(
         p_input_tokens: inputTokens,
         p_output_tokens: outputTokens,
         p_audit_action: auditAction,
+        p_triage_level: triageLevel,
+        p_ai_summary: aiSummary,
+        p_create_alert: createAlert,
+        p_notified_contact: notifiedContact,
       },
       transport,
     );

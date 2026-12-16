@@ -105,6 +105,19 @@ Não misturar contas, bancos ou credenciais dos projetos antigos da conta Lucof 
 - **Motor Determinístico "Código Primeiro" (`src/deterministic-router.ts`):**
   - Resolve consultas estruturadas (2ª via de fatura/boleto, horário de funcionamento) **100% por programação (R$ 0 de IA)** antes de acionar qualquer modelo generativo.
 
+### ✅ Fase 2 (Núcleo) — Atendimento WhatsApp Especializado em 4 Níveis + Código Primeiro + Central Inteligente (16/12/2026)
+
+- **Migração `011` (`20261216001100_whatsapp_triage_and_alerts.sql`):**
+  - `conversations.triage_level` (`normal | moderate | urgent | emergency`) e `conversations.ai_summary`.
+  - Tabela **`triage_alerts`** (RLS por tenant) + RPC **`acknowledge_triage_alert`** (confirmação de recebimento separada do envio, com auditoria).
+  - `prepare_whatsapp_text_turn` atualizado para entregar `protocol` + `open_invoices` ao Worker; `record_whatsapp_outbound_result` atualizado para gravar `triage_level`, `ai_summary` e criar alertas automáticos.
+- **Worker (`src/webhook.ts` + `src/whatsapp-ai.ts` + `src/deterministic-router.ts`):**
+  - Executa **Código Primeiro (0 tokens de IA)** para 2ª via de faturas e horário de funcionamento antes de acionar a OpenAI.
+  - IA classifica nos **4 níveis**, bloqueia termos de `protocol.prohibited_terms` (validador anti-alucinação) e em `emergency` devolve orientação imediata sem aguardar humano.
+- **Central Inteligente (`console/app/empresa/central.tsx`):**
+  - Badges de prioridade (🟢🟡🟠🔴), resumo estruturado para a equipe e painel de **Alertas de Plantão** com botão **Confirmar recebimento**.
+- **Próximo passo da Fase 2:** aplicar migração `011` no `winp-sistemas-prod`, publicar os dois Workers e conectar alertas externos via **Brevo API + Cron Worker** (`workers/jobs`).
+
 ---
 
 ## 5. Roadmap — Próximas Etapas em Ordem

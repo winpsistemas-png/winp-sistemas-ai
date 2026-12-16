@@ -29,6 +29,11 @@
   - Migração `20261216001000_business_os_core.sql` (`invoices`, `document_requests`, CRM em `contacts`, template `contabilidade` sem estoque e RPC `lookup_customer_invoices_by_phone`).
   - Motor determinístico `src/deterministic-router.ts` para responder 2ª via de fatura e horário **100% por programação (0 tokens de IA)**.
   - Migração `010` aplicada em `winp-sistemas-prod` e painel `winp-atendimento-console` publicado na Cloudflare (atalho externo do Agenda Sorriso ocultado temporariamente do painel).
+- **Fase 2 (Núcleo) — Atendimento WhatsApp 4 Níveis + Código Primeiro + Central Inteligente (16/12/2026):**
+  - Migração `20261216001100_whatsapp_triage_and_alerts.sql` (`triage_alerts`, `acknowledge_triage_alert`, `triage_level`, `ai_summary` e entrega de `protocol` + `open_invoices` no turno).
+  - Worker `src/webhook.ts` + `src/whatsapp-ai.ts` integrados ao roteador determinístico (0 tokens de IA para faturas/horários), validador de termos proibidos e resposta imediata de emergência.
+  - Central Inteligente (`central.tsx`) exibindo prioridade (🟢🟡🟠🔴), resumo para a equipe e confirmação de recebimento de alertas.
+  - _Pendente aplicar migração `011` em `winp-sistemas-prod`, publicar Workers e adicionar Brevo API + Cron Worker._
 
 ## Pendente / Próxima Prioridade
 

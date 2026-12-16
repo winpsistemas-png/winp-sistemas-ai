@@ -100,5 +100,22 @@ export async function sendHumanReply(tenant: string, conversationId: string, for
   });
 
   revalidatePath(path);
+  revalidatePath(`/empresa/${tenant}/clientes`);
   redirect(`${path}?conversa=${conversationId}&resultado=${deliveryResult}`);
+}
+
+export async function acknowledgeTriageAlert(tenant: string, alertId: string) {
+  if (!isUuid(tenant) || !isUuid(alertId)) notFound();
+  const { supabase } = await requireSession();
+  const { data, error } = await supabase.rpc("acknowledge_triage_alert", {
+    company_id: tenant,
+    target_alert_id: alertId,
+  });
+  const path = `/empresa/${tenant}/clientes?aba=atendimento`;
+  if (error || data !== true) {
+    redirect(`${path}&resultado=erro`);
+  }
+  revalidatePath(`/empresa/${tenant}/central`);
+  revalidatePath(`/empresa/${tenant}/clientes`);
+  redirect(`${path}&resultado=alerta_confirmado`);
 }

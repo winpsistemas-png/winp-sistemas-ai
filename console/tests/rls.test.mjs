@@ -34,6 +34,7 @@ test("migration and authorization boundaries", async (t) => {
     "20261211000800_platform_modules.sql",
     "20261216000900_modular_brain.sql",
     "20261216001000_business_os_core.sql",
+    "20261216001100_whatsapp_triage_and_alerts.sql",
   ]) {
     await db.exec(
       await readFile(new URL(`../supabase/migrations/${migration}`, import.meta.url), "utf8"),
@@ -680,6 +681,46 @@ test("migration and authorization boundaries", async (t) => {
         ),
         { code: "42501" },
       );
+
+      // Parte 2: prepare_whatsapp_text_turn returns protocol + open_invoices, and triage_alerts + acknowledge_triage_alert work with RLS
+      await as("service_role");
+      const convId = (
+        await db.query(
+          "insert into conversations(tenant_id, contact_id, status) values ($1, $2, 'ai') returning id",
+          [tenantA, clientId],
+        )
+      ).rows[0].id;
+      const inMsgId = (
+        await db.query(
+          "insert into messages(tenant_id, conversation_id, direction, body) values ($1, $2, 'inbound', 'Preciso de ajuda urgente') returning id",
+          [tenantA, convId],
+        )
+      ).rows[0].id;
+
+      await db.query(
+        "select record_whatsapp_outbound_result($1, $2, $3, 'system', 'Encaminhando ao plantão.', 'sent', 'wamid.alert1', 1, null, 'human', 'urgencia', 10, 5, 'whatsapp_ai_handoff', 'urgent', 'Cliente relatou urgência fiscal.', true, 'Contador Plantonista')",
+        [tenantA, convId, inMsgId],
+      );
+
+      await as("authenticated", admin);
+      const alerts = (await db.query("select id, severity, acknowledged_at from triage_alerts"))
+        .rows;
+      assert.equal(alerts.length, 1);
+      assert.equal(alerts[0].severity, "urgent");
+      assert.equal(alerts[0].acknowledged_at, null);
+
+      assert.equal(
+        (await db.query("select acknowledge_triage_alert($1, $2) as ok", [tenantA, alerts[0].id]))
+          .rows[0].ok,
+        true,
+      );
+      const acked = (
+        await db.query(
+          "select acknowledged_at is not null as acked from triage_alerts where id = $1",
+          [alerts[0].id],
+        )
+      ).rows[0];
+      assert.equal(acked.acked, true);
     },
   );
 });
