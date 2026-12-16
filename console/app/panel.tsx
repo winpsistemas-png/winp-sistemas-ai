@@ -55,7 +55,7 @@ export function Records({
   items,
   empty,
 }: {
-  items: { title: string; detail: string }[];
+  items: { title: string; detail: string; href?: string; external?: boolean }[];
   empty: string;
 }) {
   if (!items.length) return <p className="panel muted p-5">{empty}</p>;
@@ -64,8 +64,24 @@ export function Records({
     <ul className="grid gap-3 sm:grid-cols-2">
       {items.map((item, index) => (
         <li key={index} className="panel min-w-0 break-words p-5">
-          <p className="text-lg font-semibold">{item.title}</p>
-          <p className="muted mt-1 text-sm">{item.detail}</p>
+          {item.href ? (
+            item.external ? (
+              <a href={item.href} target="_blank" rel="noreferrer" className="block">
+                <p className="text-lg font-semibold">{item.title} ↗</p>
+                <p className="muted mt-1 text-sm">{item.detail}</p>
+              </a>
+            ) : (
+              <Link href={item.href} className="block">
+                <p className="text-lg font-semibold">{item.title} →</p>
+                <p className="muted mt-1 text-sm">{item.detail}</p>
+              </Link>
+            )
+          ) : (
+            <>
+              <p className="text-lg font-semibold">{item.title}</p>
+              <p className="muted mt-1 text-sm">{item.detail}</p>
+            </>
+          )}
         </li>
       ))}
     </ul>

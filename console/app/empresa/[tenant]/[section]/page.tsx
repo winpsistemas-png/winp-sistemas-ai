@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { requireSession, isUuid } from "@/lib/access";
 import { isSection } from "@/lib/sections";
 import {
+  agendaSorrisoUrl,
+  isModuleEnabled,
   isModuleStatus,
   isPlatformModuleKey,
   moduleOrder,
@@ -11,6 +13,7 @@ import {
   type ModuleStatus,
   type PlatformModuleKey,
 } from "@/lib/modules";
+import { signOut } from "@/app/login/actions";
 import { Panel, Records } from "@/app/panel";
 import { Agents } from "@/app/empresa/agents";
 import { Central } from "@/app/empresa/central";
@@ -92,13 +95,35 @@ async function loadDashboardRecords(
       modulesMap.set(row.module_key, row.status);
     }
   }
-  const modules = moduleOrder.map((key) => {
-    const status = modulesMap.get(key) ?? "disabled";
-    return {
-      title: platformModules[key].name,
-      detail: `${moduleStatuses[status]} · ${platformModules[key].summary}`,
-    };
-  });
+  const modules = moduleOrder
+    .filter((key) => key !== "gestao")
+    .map((key) => {
+      const status = modulesMap.get(key) ?? "disabled";
+      const enabled = isModuleEnabled(status);
+      let href: string | undefined;
+      let external = false;
+      if (enabled) {
+        if (key === "atendimento") href = `/empresa/${tenant}/central`;
+        else if (
+          key === "financeiro" ||
+          key === "estoque" ||
+          key === "vendas" ||
+          key === "vitrine" ||
+          key === "redes_sociais"
+        ) {
+          href = `/empresa/${tenant}/gestao`;
+        } else if (key === "agenda") {
+          href = agendaSorrisoUrl;
+          external = true;
+        }
+      }
+      return {
+        title: platformModules[key].name,
+        detail: `${moduleStatuses[status]} · ${platformModules[key].summary}`,
+        href,
+        external,
+      };
+    });
 
   return { items, modules };
 }
@@ -120,7 +145,7 @@ export default async function TenantPage({
   const { tenant, section } = await params;
   if (!isSection(section) || !isUuid(tenant)) notFound();
   const { supabase, userId } = await requireSession();
-  const [membership, company] = await Promise.all([
+  const [membership, company, allMemberships, platformAdmin] = await Promise.all([
     supabase
       .from("memberships")
       .select("role")
@@ -128,9 +153,13 @@ export default async function TenantPage({
       .eq("user_id", userId)
       .maybeSingle(),
     supabase.from("tenants").select("name").eq("id", tenant).maybeSingle(),
+    supabase.from("memberships").select("tenant_id").eq("user_id", userId),
+    supabase.from("platform_admins").select("user_id").eq("user_id", userId).maybeSingle(),
   ]);
-  if (membership.error || company.error) throw new Error("Falha ao verificar acesso à empresa.");
+  if (membership.error || company.error || allMemberships.error || platformAdmin.error)
+    throw new Error("Falha ao verificar acesso à empresa.");
   if (!membership.data || !company.data) notFound();
+  const canSwitchCompanies = Boolean(platformAdmin.data) || (allMemberships.data?.length ?? 0) > 1;
 
   const canEdit = membership.data.role === "company_admin";
   let content: React.ReactNode;
@@ -188,10 +217,13 @@ export default async function TenantPage({
       section={section}
       base={`/empresa/${tenant}`}
       session={
-        <>
-          <p className="muted mb-2">{canEdit ? "Admin da empresa" : "Atendente"}</p>
-          <Link href="/empresa">Voltar às empresas</Link>
-        </>
+        <div className="grid gap-2">
+          <p className="muted">{canEdit ? "Admin da empresa" : "Atendente"}</p>
+          {canSwitchCompanies && <Link href="/empresa">Trocar de empresa</Link>}
+          <form action={signOut}>
+            <button type="submit">Sair</button>
+          </form>
+        </div>
       }
     >
       {content}

@@ -1,17 +1,20 @@
 export const sections = {
   dashboard: { title: "Dashboard", description: "Visão geral da sala modular da empresa" },
-  gestao: {
-    title: "Gestão & Cérebro IA",
-    description: "Financeiro, estoque, conteúdo e propostas da IA com confirmação humana",
+  central: {
+    title: "Atendimento (Central)",
+    description: "Conversas de WhatsApp, triagem e atendimento humano",
   },
   protocolo: {
     title: "Protocolo & Plantão",
     description: "Especialização da área em 4 níveis, termos proibidos e plantão 24h",
   },
-  central: { title: "Central", description: "Conversas e histórico de atendimento" },
-  agentes: { title: "Agentes", description: "Agentes de IA da empresa" },
+  gestao: {
+    title: "Gestão & Cérebro IA",
+    description: "Financeiro, estoque, conteúdo e propostas da IA com confirmação humana",
+  },
+  agentes: { title: "Agentes IA", description: "Agentes de IA da empresa" },
   conhecimento: { title: "Conhecimento", description: "Conteúdo confirmado para atendimento" },
-  integracoes: { title: "Integrações", description: "Canais e serviços da empresa" },
+  integracoes: { title: "Integrações", description: "Canais WhatsApp e serviços da empresa" },
 } as const;
 
 export type Section = keyof typeof sections;

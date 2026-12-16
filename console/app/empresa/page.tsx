@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { requireSession } from "@/lib/access";
 import {
   agendaSorrisoUrl,
@@ -32,6 +33,10 @@ export default async function Companies({
   ]);
   if (directory.error || memberships.error || platform.error || modulesQuery.error)
     throw new Error("Falha ao consultar empresas.");
+
+  if (!platform.data && memberships.data.length === 1) {
+    redirect(`/empresa/${memberships.data[0].tenant_id}/dashboard`);
+  }
 
   const roles = new Map(memberships.data.map((item) => [item.tenant_id, item.role]));
   const modulesByTenant = new Map<string, Map<PlatformModuleKey, ModuleStatus>>();
