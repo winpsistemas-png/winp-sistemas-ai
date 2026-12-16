@@ -90,6 +90,21 @@ Não misturar contas, bancos ou credenciais dos projetos antigos da conta Lucof 
   - `caio.ribeiro.90@outlook.com` (Caio Cliente) — `company_admin` (`caio-cliente` / `Empresa Teste — Caio Cliente`)
 - **Qualidade local:** `npm run format:check` e `npm run check:all` passando (`35/35` testes: `12` do Worker + `23` do Console, ESLint, TypeScript e `next build`).
 
+### ✅ Fase 1.5 — Reestruturação Business OS + Menu Dinâmico + Economia de IA ("Código Primeiro") (16/12/2026)
+
+- **Menu lateral dinâmico por segmento (`console/lib/sections.ts` + `console/app/panel.tsx`):**
+  - Exibe sempre o **Núcleo Base**: `Visão Geral`, `Cérebro IA`, `Clientes`, `Financeiro & Faturas`, `Configurações`.
+  - Exibe **somente se ativos no segmento**: `Produtos & Estoque` (oculto para Contabilidade/Clínica), `Documentos & Obrigações` (`contabilidade`) e `Marketing & Conteúdo` (`redes_sociais`).
+  - Cliente de 1 única empresa entra **direto no Dashboard** ao fazer login (sem passar por lista intermediária `/empresa`).
+- **Aba `Clientes` unificada (`console/app/empresa/clientes.tsx`):**
+  - Sub-abas internas: **Base de Clientes (CRM)** + **Atendimento ao Cliente (Winp 24h)** + **Protocolo & Plantão 24h** + **Agentes IA** + **Base de Conhecimento**.
+- **Migração `010` (`20261216001000_business_os_core.sql`):**
+  - Template **`contabilidade`** (`atendimento`, `financeiro`, `contabilidade` — sem estoque).
+  - CRM expandido em `contacts` (`document_number`, `email`, `notes`).
+  - Tabela **`invoices`** (Faturas/Cobranças) + RPC **`lookup_customer_invoices_by_phone`** e tabela **`document_requests`** (Documentos & Obrigações).
+- **Motor Determinístico "Código Primeiro" (`src/deterministic-router.ts`):**
+  - Resolve consultas estruturadas (2ª via de fatura/boleto, horário de funcionamento) **100% por programação (R$ 0 de IA)** antes de acionar qualquer modelo generativo.
+
 ---
 
 ## 5. Roadmap — Próximas Etapas em Ordem

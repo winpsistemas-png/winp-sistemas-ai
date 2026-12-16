@@ -1,7 +1,7 @@
 import type { PlatformModuleKey } from "./modules.ts";
 
 export interface SegmentTemplateSpec {
-  slug: "saude" | "oficina" | "comercio" | "farmacia" | "personalizado";
+  slug: "saude" | "oficina" | "comercio" | "farmacia" | "contabilidade" | "personalizado";
   name: string;
   description: string;
   modules: PlatformModuleKey[];
@@ -106,6 +106,24 @@ export const segmentTemplates: Record<SegmentTemplateSpec["slug"], SegmentTempla
       "prescrevo",
     ],
   },
+  contabilidade: {
+    slug: "contabilidade",
+    name: "Contabilidade / Escritório",
+    description:
+      "Escritórios contábeis e consultorias com CRM, Atendimento 24h, Financeiro/Faturas e Documentos & Obrigações (sem estoque).",
+    modules: ["atendimento", "financeiro", "contabilidade"],
+    emergencyServiceName: "Suporte prioritário do contador responsável",
+    emergencyServicePhone: "190",
+    normalGuidance:
+      "Informar horários, documentos solicitados, prazos cadastrados e consultar faturas/2ª via diretamente no sistema sem inventar valores fiscais.",
+    moderateGuidance:
+      "Registrar dúvidas fiscais, tributárias ou de folha e acionar o analista secundário do escritório.",
+    urgentGuidance:
+      "Acionar o contador responsável principal em caso de prazo fiscal vencendo hoje, fiscalização ou bloqueio urgente.",
+    emergencyGuidance:
+      "Em situações de risco físico ou incidente grave de segurança, orientar acionar autoridades locais imediatamente e avisar o sócio responsável.",
+    prohibitedTerms: ["isencao garantida sem analise", "nao precisa pagar imposto", "pode sonegar"],
+  },
   personalizado: {
     slug: "personalizado",
     name: "Personalizado",
@@ -126,6 +144,7 @@ export const segmentTemplates: Record<SegmentTemplateSpec["slug"], SegmentTempla
 };
 
 export const segmentTemplateOrder: SegmentTemplateSpec["slug"][] = [
+  "contabilidade",
   "saude",
   "oficina",
   "comercio",

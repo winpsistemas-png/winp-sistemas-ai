@@ -24,6 +24,12 @@
   - `caio.ribeiro.90@outlook.com` (`company_admin` em `caio-cliente`)
 - **Verificações locais:** `35/35` testes passando (`12` Worker + `23` Console), `tsc`, `eslint`, `prettier --check` e `next build` aprovados.
 
+- **Reestruturação Business OS + Menu Dinâmico + Código Primeiro (16/12/2026):**
+  - Menu lateral dinâmico por segmento (`Visão Geral`, `Cérebro IA`, `Clientes` com sub-área `Atendimento ao Cliente 24h`, `Financeiro & Faturas`, `Configurações` + módulos condicionais `Produtos & Estoque`, `Documentos & Obrigações`, `Marketing & Conteúdo`).
+  - Migração `20261216001000_business_os_core.sql` (`invoices`, `document_requests`, CRM em `contacts`, template `contabilidade` sem estoque e RPC `lookup_customer_invoices_by_phone`).
+  - Motor determinístico `src/deterministic-router.ts` para responder 2ª via de fatura e horário **100% por programação (0 tokens de IA)**.
+  - _Pendente aplicar migração `010` no Supabase `winp-sistemas-prod` e rodar `deploy:vinext` para subir ao ar._
+
 ## Pendente / Próxima Prioridade
 
 1. **Fase 2 — Atendimento WhatsApp Especializado por Área:** migração `010` (`triage_alerts`), triagem 4 níveis + guardrails anti-alucinação em `src/whatsapp-ai.ts`, Central Inteligente com confirmação de recebimento e alertas via Brevo + Cron Worker.

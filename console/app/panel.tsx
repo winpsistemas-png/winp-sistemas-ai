@@ -1,35 +1,58 @@
 import Link from "next/link";
 import { agendaSorrisoUrl } from "@/lib/modules";
-import { sections, type Section } from "@/lib/sections";
+import { primaryNavOrder, sections, type PrimarySection, type Section } from "@/lib/sections";
+
+function resolveActivePrimary(section: Section): PrimarySection {
+  if (
+    section === "central" ||
+    section === "protocolo" ||
+    section === "agentes" ||
+    section === "conhecimento"
+  ) {
+    return "clientes";
+  }
+  if (section === "gestao") return "cerebro";
+  if (section === "integracoes") return "configuracoes";
+  return section;
+}
 
 export function Panel({
   company,
+  segmentLabel,
   section,
+  visibleSections,
   base,
   demo,
   session,
   children,
 }: {
   company: string;
+  segmentLabel?: string;
   section: Section;
+  visibleSections?: PrimarySection[];
   base: string;
   demo?: boolean;
   session: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const navItems = visibleSections ?? primaryNavOrder;
+  const activePrimary = resolveActivePrimary(section);
+
   return (
-    <div className="mx-auto grid min-h-screen max-w-[88rem] gap-5 p-4 md:grid-cols-[14rem_minmax(0,1fr)] md:p-6">
+    <div className="mx-auto grid min-h-screen max-w-[88rem] gap-5 p-4 md:grid-cols-[15rem_minmax(0,1fr)] md:p-6">
       <aside className="self-start p-4">
         <p className="text-xl font-extrabold tracking-tight">Winp Sistemas AI</p>
-        <p className="muted mb-4 mt-1 text-sm">{company}</p>
+        <p className="muted mt-1 text-sm font-medium">{company}</p>
+        {segmentLabel && <p className="muted mb-4 text-xs">{segmentLabel}</p>}
+        {!segmentLabel && <div className="mb-4" />}
         <nav aria-label="Área de trabalho" className="flex flex-wrap gap-1 md:block">
-          {Object.entries(sections).map(([key, item]) => (
+          {navItems.map((key) => (
             <Link
               key={key}
               href={`${base}/${key}`}
-              aria-current={section === key ? "page" : undefined}
+              aria-current={activePrimary === key ? "page" : undefined}
             >
-              {item.title}
+              {sections[key].title}
             </Link>
           ))}
         </nav>

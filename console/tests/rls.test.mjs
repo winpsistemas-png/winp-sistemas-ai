@@ -33,6 +33,7 @@ test("migration and authorization boundaries", async (t) => {
     "20261211000700_whatsapp_outbound_and_handoff.sql",
     "20261211000800_platform_modules.sql",
     "20261216000900_modular_brain.sql",
+    "20261216001000_business_os_core.sql",
   ]) {
     await db.exec(
       await readFile(new URL(`../supabase/migrations/${migration}`, import.meta.url), "utf8"),
@@ -619,6 +620,63 @@ test("migration and authorization boundaries", async (t) => {
         db.query(
           "insert into products(tenant_id, name, sku, price_cents) values ($1, 'Invasao', 'INV-1', 100)",
           [tenantB],
+        ),
+        { code: "42501" },
+      );
+    },
+  );
+
+  await t.test(
+    "business OS: contabilidade template without estoque, invoices phone lookup and document requests RLS",
+    async () => {
+      await as("authenticated", platform);
+      assert.equal(
+        (await db.query("select apply_segment_template($1, 'contabilidade') as ok", [tenantA]))
+          .rows[0].ok,
+        true,
+      );
+
+      await as("authenticated", admin);
+      const activeForContab = (
+        await db.query(
+          "select module_key from tenant_modules where tenant_id = $1 and status = 'active' order by module_key",
+          [tenantA],
+        )
+      ).rows.map((r) => r.module_key);
+      assert.deepEqual(activeForContab, ["atendimento", "contabilidade", "financeiro"]);
+
+      const clientId = (
+        await db.query(
+          "insert into contacts(tenant_id, display_name, phone, document_number) values ($1, 'Cliente Contabil', '5562994006613', '12345678000199') returning id",
+          [tenantA],
+        )
+      ).rows[0].id;
+
+      await db.query(
+        "insert into invoices(tenant_id, contact_id, reference_code, description, amount_cents, due_date) values ($1, $2, 'FAT-01', 'Honorarios', 35000, '2026-12-20')",
+        [tenantA, clientId],
+      );
+      await db.query(
+        "insert into document_requests(tenant_id, contact_id, title, competence) values ($1, $2, 'Extrato Bancario', '2026-12')",
+        [tenantA, clientId],
+      );
+
+      const lookedUp = (
+        await db.query(
+          "select lookup_customer_invoices_by_phone($1, '(55) 62 99400-6613') as items",
+          [tenantA],
+        )
+      ).rows[0].items;
+      assert.equal(lookedUp.length, 1);
+      assert.equal(lookedUp[0].reference_code, "FAT-01");
+      assert.equal(lookedUp[0].amount_cents, 35000);
+
+      // Attendant cannot insert invoices or document_requests
+      await as("authenticated", attendant);
+      await assert.rejects(
+        db.query(
+          "insert into invoices(tenant_id, contact_id, reference_code, description, amount_cents, due_date) values ($1, $2, 'FAT-02', 'Teste', 100, '2026-12-20')",
+          [tenantA, clientId],
         ),
         { code: "42501" },
       );
