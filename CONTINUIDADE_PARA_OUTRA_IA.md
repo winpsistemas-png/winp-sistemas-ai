@@ -116,7 +116,8 @@ Não misturar contas, bancos ou credenciais dos projetos antigos da conta Lucof 
   - IA classifica nos **4 níveis**, bloqueia termos de `protocol.prohibited_terms` (validador anti-alucinação) e em `emergency` devolve orientação imediata sem aguardar humano.
 - **Central Inteligente (`console/app/empresa/central.tsx`):**
   - Badges de prioridade (🟢🟡🟠🔴), resumo estruturado para a equipe e painel de **Alertas de Plantão** com botão **Confirmar recebimento**.
-- **Próximo passo da Fase 2:** aplicar migração `011` no `winp-sistemas-prod`, publicar os dois Workers e conectar alertas externos via **Brevo API + Cron Worker** (`workers/jobs`).
+- **Status em produção (16/12/2026):** migrações `001` a `011` aplicadas em `winp-sistemas-prod` e ambos os Workers publicados (`winp-atendimento` + `winp-atendimento-console`).
+- **Próximo passo da Fase 2:** conectar alertas externos de plantão via **Brevo API + Cron Worker** (`workers/jobs`), ativar segredos Meta/OpenAI e validar o fluxo real de WhatsApp ponta a ponta.
 
 ---
 

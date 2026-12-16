@@ -7,7 +7,7 @@
 
 - Vitrine pública & Winp Atendimento (`winp-atendimento`): <https://winp-atendimento.winpsistemas.workers.dev/> (`/`, `/atendimento`, `/assistente`)
 - Painel operacional (`winp-atendimento-console`): <https://winp-atendimento-console.winpsistemas.workers.dev/login>
-- Banco de produção (Supabase, org `Winp`): `winp-sistemas-prod` (`bhuqwqtlrqvdlkunxrkf`, São Paulo) — migrações `001` a `010`
+- Banco de produção (Supabase, org `Winp`): `winp-sistemas-prod` (`bhuqwqtlrqvdlkunxrkf`, São Paulo) — migrações `001` a `011` aplicadas em produção
 - Meta App: `Winp Sistemas AI Atendimento` (`1494590928705303`) no portfólio `WINP AI Systems` (`1477509101156037`)
 
 ## Concluído em 16/12/2026
@@ -33,7 +33,7 @@
   - Migração `20261216001100_whatsapp_triage_and_alerts.sql` (`triage_alerts`, `acknowledge_triage_alert`, `triage_level`, `ai_summary` e entrega de `protocol` + `open_invoices` no turno).
   - Worker `src/webhook.ts` + `src/whatsapp-ai.ts` integrados ao roteador determinístico (0 tokens de IA para faturas/horários), validador de termos proibidos e resposta imediata de emergência.
   - Central Inteligente (`central.tsx`) exibindo prioridade (🟢🟡🟠🔴), resumo para a equipe e confirmação de recebimento de alertas.
-  - _Pendente aplicar migração `011` em `winp-sistemas-prod`, publicar Workers e adicionar Brevo API + Cron Worker._
+  - Migração `011` aplicada em `winp-sistemas-prod` e ambos os Workers publicados na Cloudflare (`winp-atendimento` `bd40682d` e `winp-atendimento-console` `41b9ae4d`).
 
 ## Pendente / Próxima Prioridade
 
