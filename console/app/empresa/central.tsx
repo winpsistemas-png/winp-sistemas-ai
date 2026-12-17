@@ -71,6 +71,8 @@ interface TriageAlertRow {
   severity: string;
   summary: string;
   notified_contact: string;
+  email_delivery_status?: string;
+  escalation_status?: string;
   created_at: string;
 }
 
@@ -110,7 +112,9 @@ export async function Central({ tenant, search }: { tenant: string; search: Cent
     query,
     supabase
       .from("triage_alerts")
-      .select("id,conversation_id,severity,summary,notified_contact,created_at")
+      .select(
+        "id,conversation_id,severity,summary,notified_contact,email_delivery_status,escalation_status,created_at",
+      )
       .eq("tenant_id", tenant)
       .is("acknowledged_at", null)
       .order("created_at", { ascending: false })
@@ -198,7 +202,17 @@ export async function Central({ tenant, search }: { tenant: string; search: Cent
                   </p>
                   <p className="muted text-xs">
                     Acionado: {alert.notified_contact || "Equipe de plantão"} ·{" "}
-                    {dateFormatter.format(new Date(alert.created_at))}
+                    {alert.email_delivery_status === "sent"
+                      ? "E-mail Brevo enviado"
+                      : alert.email_delivery_status === "failed"
+                        ? "Falha no e-mail"
+                        : "Painel"}
+                    {alert.escalation_status === "escalated"
+                      ? " · Escalonado ao secundário"
+                      : alert.escalation_status === "pending"
+                        ? " · Escalonamento armado"
+                        : ""}{" "}
+                    · {dateFormatter.format(new Date(alert.created_at))}
                   </p>
                 </div>
                 <form action={acknowledgeTriageAlert.bind(null, tenant, alert.id)}>

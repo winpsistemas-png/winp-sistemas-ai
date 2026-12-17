@@ -35,6 +35,7 @@ test("migration and authorization boundaries", async (t) => {
     "20261216000900_modular_brain.sql",
     "20261216001000_business_os_core.sql",
     "20261216001100_whatsapp_triage_and_alerts.sql",
+    "20261217001200_alert_escalation_and_brevo.sql",
   ]) {
     await db.exec(
       await readFile(new URL(`../supabase/migrations/${migration}`, import.meta.url), "utf8"),
@@ -721,6 +722,31 @@ test("migration and authorization boundaries", async (t) => {
         )
       ).rows[0];
       assert.equal(acked.acked, true);
+
+      // Parte 2 (fechamento): claim_due_alert_escalations claims expired unacknowledged urgent alerts atomically
+      await as("service_role");
+      await db.query(
+        "update tenant_protocols set secondary_contact_name = 'Plantao Sec', secondary_contact_email = 'sec@winp.example' where tenant_id = $1",
+        [tenantA],
+      );
+      const expiredAlertId = (
+        await db.query(
+          `insert into triage_alerts(tenant_id, conversation_id, severity, summary, notified_contact, escalation_due_at, escalation_status)
+           values ($1, $2, 'urgent', 'Alerta vencido', 'Plantao Principal', now() - interval '5 minutes', 'pending')
+           returning id`,
+          [tenantA, convId],
+        )
+      ).rows[0].id;
+
+      const claimed = (await db.query("select claim_due_alert_escalations(10) as items")).rows[0]
+        .items;
+      assert.equal(claimed.length, 1);
+      assert.equal(claimed[0].alert_id, expiredAlertId);
+      assert.equal(claimed[0].secondary_contact_email, "sec@winp.example");
+
+      const secondClaim = (await db.query("select claim_due_alert_escalations(10) as items"))
+        .rows[0].items;
+      assert.equal(secondClaim.length, 0);
     },
   );
 });

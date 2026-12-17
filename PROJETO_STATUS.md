@@ -34,6 +34,9 @@
   - Worker `src/webhook.ts` + `src/whatsapp-ai.ts` integrados ao roteador determinístico (0 tokens de IA para faturas/horários), validador de termos proibidos e resposta imediata de emergência.
   - Central Inteligente (`central.tsx`) exibindo prioridade (🟢🟡🟠🔴), resumo para a equipe e confirmação de recebimento de alertas.
   - Migração `011` aplicada em `winp-sistemas-prod` e ambos os Workers publicados na Cloudflare (`winp-atendimento` `bd40682d` e `winp-atendimento-console` `41b9ae4d`).
+- **Fechamento Parte 2 — Brevo API + Cron de Escalonamento 5 min (17/12/2026):**
+  - Migração `20261217001200_alert_escalation_and_brevo.sql` (`claim_due_alert_escalations` com `FOR UPDATE SKIP LOCKED`, `complete_alert_escalation_delivery` e rastreamento de e-mail Brevo).
+  - Cliente `src/brevo-client.ts`, runner `src/escalation-jobs.ts`, Cron `*/5 * * * *` em `wrangler.jsonc` / `src/index.ts` e badges de e-mail/escalonamento em `central.tsx`.
 
 ## Pendente / Próxima Prioridade
 

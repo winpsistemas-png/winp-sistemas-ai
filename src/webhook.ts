@@ -1,3 +1,4 @@
+import { sendBrevoAlertEmail } from "./brevo-client.ts";
 import { tryDeterministicReply, type CustomerInvoiceRecord } from "./deterministic-router.ts";
 import { sendWhatsAppText } from "./meta-client.ts";
 import {
@@ -115,6 +116,9 @@ export interface SupabaseIngest {
   openaiModel?: string;
   metaAccessToken?: string;
   metaApiVersion?: string;
+  brevoApiKey?: string;
+  brevoFromEmail?: string;
+  brevoFromName?: string;
   waitUntil?: (promise: Promise<unknown>) => void;
 }
 
@@ -204,6 +208,9 @@ async function processPreparedTurn(
   let aiSummary: string | null = null;
   let createAlert = false;
   let notifiedContact: string | null = null;
+  let notifiedEmail: string | null = null;
+  let emailDeliveryStatus: "not_sent" | "sent" | "failed" = "not_sent";
+  let emailDeliveryError: string | null = null;
 
   // Codigo Primeiro (0 tokens de IA): resolve faturas/2a via e horario por programacao
   const deterministic = tryDeterministicReply({
@@ -246,9 +253,31 @@ async function processPreparedTurn(
       if (triageLevel === "moderate") {
         createAlert = true;
         notifiedContact = turn.protocol?.secondary_contact_name || "Plantão secundário";
+        notifiedEmail = turn.protocol?.secondary_contact_email?.trim() || null;
       } else if (triageLevel === "urgent" || triageLevel === "emergency") {
         createAlert = true;
         notifiedContact = turn.protocol?.primary_contact_name || "Plantão principal";
+        notifiedEmail = turn.protocol?.primary_contact_email?.trim() || null;
+      }
+
+      if (createAlert && notifiedEmail && triageLevel !== "normal") {
+        const emailResult = await sendBrevoAlertEmail({
+          apiKey: target.brevoApiKey,
+          fromEmail: target.brevoFromEmail,
+          fromName: target.brevoFromName,
+          toEmail: notifiedEmail,
+          toName: notifiedContact || "Plantão",
+          tenantName: turn.tenant_name,
+          severity: triageLevel,
+          summary: aiSummary || "Novo alerta de triagem registrado.",
+          transport,
+        });
+        if (emailResult.ok) {
+          emailDeliveryStatus = "sent";
+        } else if (!emailResult.skipped) {
+          emailDeliveryStatus = "failed";
+          emailDeliveryError = emailResult.error;
+        }
       }
 
       if (aiResult.kind === "answer") {
@@ -321,6 +350,9 @@ async function processPreparedTurn(
         p_ai_summary: aiSummary,
         p_create_alert: createAlert,
         p_notified_contact: notifiedContact,
+        p_notified_email: notifiedEmail,
+        p_email_delivery_status: emailDeliveryStatus,
+        p_email_delivery_error: emailDeliveryError,
       },
       transport,
     );

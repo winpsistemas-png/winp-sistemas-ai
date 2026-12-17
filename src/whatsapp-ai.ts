@@ -24,7 +24,10 @@ export interface ProtocolContext {
   segment_slug?: string;
   business_hours?: string;
   primary_contact_name?: string;
+  primary_contact_email?: string;
   secondary_contact_name?: string;
+  secondary_contact_email?: string;
+  escalation_timeout_minutes?: number;
   emergency_service_name?: string;
   emergency_service_phone?: string;
   normal_guidance?: string;

@@ -116,8 +116,11 @@ Não misturar contas, bancos ou credenciais dos projetos antigos da conta Lucof 
   - IA classifica nos **4 níveis**, bloqueia termos de `protocol.prohibited_terms` (validador anti-alucinação) e em `emergency` devolve orientação imediata sem aguardar humano.
 - **Central Inteligente (`console/app/empresa/central.tsx`):**
   - Badges de prioridade (🟢🟡🟠🔴), resumo estruturado para a equipe e painel de **Alertas de Plantão** com botão **Confirmar recebimento**.
-- **Status em produção (16/12/2026):** migrações `001` a `011` aplicadas em `winp-sistemas-prod` e ambos os Workers publicados (`winp-atendimento` + `winp-atendimento-console`).
-- **Próximo passo da Fase 2:** conectar alertas externos de plantão via **Brevo API + Cron Worker** (`workers/jobs`), ativar segredos Meta/OpenAI e validar o fluxo real de WhatsApp ponta a ponta.
+- **Fechamento da Parte 2 — Brevo API + Cron de Escalonamento (17/12/2026):**
+  - Migração `012` (`20261217001200_alert_escalation_and_brevo.sql`): colunas de entrega de e-mail e escalonamento em `triage_alerts`, `claim_due_alert_escalations` (`FOR UPDATE SKIP LOCKED`) e `complete_alert_escalation_delivery`.
+  - `src/brevo-client.ts` (API HTTPS Brevo `/v3/smtp/email` com fallback silencioso sem chave) + `src/escalation-jobs.ts` + Cron `*/5 * * * *` no Worker (`wrangler.jsonc` + `scheduled()` em `src/index.ts` + `POST /api/internal/jobs/escalate` com `JOBS_CRON_SECRET`).
+  - Central (`central.tsx`) exibe status real de entrega de e-mail Brevo e de escalonamento ao plantão secundário.
+- **Status em produção (17/12/2026):** migrações `001` a `011` aplicadas em `winp-sistemas-prod`; migração `012` pronta para aplicar junto com o deploy do Worker.
 
 ---
 

@@ -1,5 +1,6 @@
 import { receiveWebhook, verifyChallenge } from "./webhook";
 import { handleDemoChat } from "./demo";
+import { runAlertEscalationJob, verifyCronAuth } from "./escalation-jobs";
 
 interface Env {
   ASSETS: Fetcher;
@@ -14,6 +15,10 @@ interface Env {
   OPENAI_TEXT_MODEL?: string;
   SUPABASE_URL?: string;
   SUPABASE_SECRET_KEY?: string;
+  BREVO_API_KEY?: string;
+  BREVO_FROM_EMAIL?: string;
+  BREVO_FROM_NAME?: string;
+  JOBS_CRON_SECRET?: string;
 }
 
 export default {
@@ -33,9 +38,32 @@ export default {
           openaiModel: env.OPENAI_TEXT_MODEL,
           metaAccessToken: env.META_ACCESS_TOKEN,
           metaApiVersion: env.META_GRAPH_API_VERSION,
+          brevoApiKey: env.BREVO_API_KEY,
+          brevoFromEmail: env.BREVO_FROM_EMAIL,
+          brevoFromName: env.BREVO_FROM_NAME,
           waitUntil: ctx.waitUntil.bind(ctx),
         });
       return new Response("method not allowed", { status: 405 });
+    }
+    if (url.pathname === "/api/internal/jobs/escalate") {
+      if (request.method !== "POST") return new Response("method not allowed", { status: 405 });
+      if (!verifyCronAuth(request.headers.get("authorization"), env.JOBS_CRON_SECRET)) {
+        return Response.json(
+          { error: "unauthorized" },
+          { status: 403, headers: { "cache-control": "no-store" } },
+        );
+      }
+      const result = await runAlertEscalationJob({
+        supabaseUrl: env.SUPABASE_URL,
+        supabaseSecretKey: env.SUPABASE_SECRET_KEY,
+        brevoApiKey: env.BREVO_API_KEY,
+        brevoFromEmail: env.BREVO_FROM_EMAIL,
+        brevoFromName: env.BREVO_FROM_NAME,
+      });
+      return Response.json(result, {
+        status: result.ok ? 200 : 503,
+        headers: { "cache-control": "no-store" },
+      });
     }
     if (url.pathname === "/api/status") {
       const whatsappConfigured = Boolean(
@@ -67,5 +95,20 @@ export default {
       return Response.json({ error: "rota_indisponivel" }, { status: 404 });
     }
     return env.ASSETS.fetch(request);
+  },
+  async scheduled(
+    _controller: ScheduledController,
+    env: Env,
+    ctx: ExecutionContext,
+  ): Promise<void> {
+    ctx.waitUntil(
+      runAlertEscalationJob({
+        supabaseUrl: env.SUPABASE_URL,
+        supabaseSecretKey: env.SUPABASE_SECRET_KEY,
+        brevoApiKey: env.BREVO_API_KEY,
+        brevoFromEmail: env.BREVO_FROM_EMAIL,
+        brevoFromName: env.BREVO_FROM_NAME,
+      }),
+    );
   },
 } satisfies ExportedHandler<Env>;
