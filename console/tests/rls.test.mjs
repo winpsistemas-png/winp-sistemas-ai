@@ -36,6 +36,7 @@ test("migration and authorization boundaries", async (t) => {
     "20261216001000_business_os_core.sql",
     "20261216001100_whatsapp_triage_and_alerts.sql",
     "20261217001200_alert_escalation_and_brevo.sql",
+    "20261217001300_segment_onboarding.sql",
   ]) {
     await db.exec(
       await readFile(new URL(`../supabase/migrations/${migration}`, import.meta.url), "utf8"),
@@ -557,7 +558,10 @@ test("migration and authorization boundaries", async (t) => {
       ]);
 
       const protocol = (
-        await db.query("select segment_slug, emergency_service_phone from tenant_protocols")
+        await db.query(
+          "select segment_slug, emergency_service_phone from tenant_protocols where tenant_id = $1",
+          [tenantA],
+        )
       ).rows;
       assert.deepEqual(protocol, [{ segment_slug: "oficina", emergency_service_phone: "193" }]);
 
@@ -747,6 +751,27 @@ test("migration and authorization boundaries", async (t) => {
       const secondClaim = (await db.query("select claim_due_alert_escalations(10) as items"))
         .rows[0].items;
       assert.equal(secondClaim.length, 0);
+
+      // Passo 2: provision_company with initial_segment initializes exact modules & protocol
+      await as("authenticated", platform);
+      const contabId = (
+        await db.query(
+          "select provision_company('escritorio-alpha', 'Escritorio Alpha', 'admin@winp.example', 'contabilidade') as id",
+        )
+      ).rows[0].id;
+      const contabModules = (
+        await db.query(
+          "select module_key from tenant_modules where tenant_id = $1 and status = 'active' order by module_key",
+          [contabId],
+        )
+      ).rows.map((r) => r.module_key);
+      assert.deepEqual(contabModules, ["atendimento", "contabilidade", "financeiro"]);
+
+      await as("authenticated", admin);
+      const contabProtocol = (
+        await db.query("select segment_slug from tenant_protocols where tenant_id = $1", [contabId])
+      ).rows[0];
+      assert.equal(contabProtocol.segment_slug, "contabilidade");
     },
   );
 });

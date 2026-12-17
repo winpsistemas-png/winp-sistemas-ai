@@ -120,7 +120,11 @@ Não misturar contas, bancos ou credenciais dos projetos antigos da conta Lucof 
   - Migração `012` (`20261217001200_alert_escalation_and_brevo.sql`): colunas de entrega de e-mail e escalonamento em `triage_alerts`, `claim_due_alert_escalations` (`FOR UPDATE SKIP LOCKED`) e `complete_alert_escalation_delivery`.
   - `src/brevo-client.ts` (API HTTPS Brevo `/v3/smtp/email` com fallback silencioso sem chave) + `src/escalation-jobs.ts` + Cron `*/5 * * * *` no Worker (`wrangler.jsonc` + `scheduled()` em `src/index.ts` + `POST /api/internal/jobs/escalate` com `JOBS_CRON_SECRET`).
   - Central (`central.tsx`) exibe status real de entrega de e-mail Brevo e de escalonamento ao plantão secundário.
-- **Status em produção (17/12/2026):** migrações `001` a `011` aplicadas em `winp-sistemas-prod`; migração `012` pronta para aplicar junto com o deploy do Worker.
+- **Passo 2 — Onboarding por Segmento + Amostra Pública Interativa (17/12/2026):**
+  - Migração `013` (`20261217001300_segment_onboarding.sql`): `provision_company(..., initial_segment)` já cria a empresa com `segment_slug`, sala modular exata do segmento e protocolo inicial em 1 passo.
+  - Amostra pública `/demo/[section]?segmento=...` permite trocar de segmento ao vivo e ver o menu lateral adaptar-se na hora (ex.: _Contabilidade_ esconde _Produtos & Estoque_ e exibe _Documentos & Obrigações_).
+  - Formulário "Cadastrar empresa" em `/empresa` inclui seletor de segmento.
+- **Status em produção (17/12/2026):** migrações `001` a `011` aplicadas em `winp-sistemas-prod`; migrações `012` e `013` prontas para aplicar juntas + deploy dos dois Workers.
 
 ---
 

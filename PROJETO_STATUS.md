@@ -37,6 +37,8 @@
 - **Fechamento Parte 2 — Brevo API + Cron de Escalonamento 5 min (17/12/2026):**
   - Migração `20261217001200_alert_escalation_and_brevo.sql` (`claim_due_alert_escalations` com `FOR UPDATE SKIP LOCKED`, `complete_alert_escalation_delivery` e rastreamento de e-mail Brevo).
   - Cliente `src/brevo-client.ts`, runner `src/escalation-jobs.ts`, Cron `*/5 * * * *` em `wrangler.jsonc` / `src/index.ts` e badges de e-mail/escalonamento em `central.tsx`.
+- **Onboarding por Segmento + Amostra Interativa (17/12/2026):**
+  - Migração `20261217001300_segment_onboarding.sql` (`provision_company` com `initial_segment`), seletor de segmento em `/empresa` e troca de segmento ao vivo na demonstração `/demo/[section]?segmento=...`.
 
 ## Pendente / Próxima Prioridade
 

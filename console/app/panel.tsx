@@ -21,6 +21,7 @@ export function Panel({
   section,
   visibleSections,
   base,
+  querySuffix,
   demo,
   session,
   children,
@@ -30,6 +31,7 @@ export function Panel({
   section: Section;
   visibleSections?: PrimarySection[];
   base: string;
+  querySuffix?: string;
   demo?: boolean;
   session: React.ReactNode;
   children: React.ReactNode;
@@ -48,7 +50,7 @@ export function Panel({
           {navItems.map((key) => (
             <Link
               key={key}
-              href={`${base}/${key}`}
+              href={`${base}/${key}${querySuffix ?? ""}`}
               aria-current={activePrimary === key ? "page" : undefined}
             >
               {sections[key].title}

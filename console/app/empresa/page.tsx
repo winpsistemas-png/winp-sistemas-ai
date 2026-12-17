@@ -187,6 +187,16 @@ export default async function Companies({
                 placeholder="responsavel@empresa.com.br"
               />
             </label>
+            <label>
+              Segmento do negócio (monta a sala modular e o protocolo inicial)
+              <select name="segment" defaultValue="contabilidade">
+                {segmentTemplateOrder.map((tplKey) => (
+                  <option key={tplKey} value={tplKey}>
+                    {segmentTemplates[tplKey].name}
+                  </option>
+                ))}
+              </select>
+            </label>
             <button type="submit">Criar empresa e vincular responsável</button>
           </form>
         </section>
