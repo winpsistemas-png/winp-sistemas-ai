@@ -3,7 +3,7 @@
 > **REGRA OBRIGATÓRIA DE MANUTENÇÃO DESTE ARQUIVO:**
 > Toda IA (ou desenvolvedor) que trabalhar neste repositório **DEVE atualizar este arquivo (`CONTINUIDADE_PARA_OUTRA_IA.md`) e `PROJETO_STATUS.md` ao final de cada etapa concluída ou mudança estrutural/drástica**, registrando: o que foi feito, migrações aplicadas, o que foi publicado em produção e qual é a próxima prioridade exata. O proprietário trabalha a partir de computadores diferentes e usa este arquivo como memória central do projeto.
 
-**Última atualização:** 16/12/2026  
+**Última atualização:** 17/12/2026  
 **Repositório oficial:** `https://github.com/winpsistemas-png/winp-sistemas-ai` (branch `main`)  
 **Domínio alvo final:** `https://www.winp.com.br` (atualmente publicado em `*.winpsistemas.workers.dev`)
 
@@ -128,38 +128,35 @@ Não misturar contas, bancos ou credenciais dos projetos antigos da conta Lucof 
 
 ---
 
-## 5. Roadmap — Próximas Etapas em Ordem
+## 5. Roadmap — O Que Falta para Comercializar o Winp Atendimento
 
-### 🔜 Fase 2 — Atendimento WhatsApp Especializado por Área (Próxima Prioridade)
+> **Resumo atual (17/12/2026):** Fases 1, 1.5 (Business OS) e 2 (Triagem 4 níveis + Código Primeiro + Brevo API + Cron 5 min + Onboarding/Demo por segmento) estão **concluídas, testadas (`47/47` testes) e publicadas** (`001`–`013` em produção). Ainda não há nenhuma chave externa configurada (`OPENAI_API_KEY`, `META_APP_SECRET`, `META_ACCESS_TOKEN`, `BREVO_API_KEY`).
 
-1. **Migração `010_triage_alerts_and_protocol_turn.sql`:**
-   - Tabela `triage_alerts` (RLS por tenant): `severity` (`normal | moderate | urgent | emergency`), `summary`, `notified_contact`, `sent_at`, `acknowledged_at`, `acknowledged_by`, `escalated_to_secondary_at`.
-   - Atualizar `conversations` com `triage_level` e `ai_summary`.
-   - Atualizar `prepare_whatsapp_text_turn` e `record_whatsapp_outbound_result` para carregar `tenant_protocols` no turno da IA e gravar automaticamente o nível de triagem + alerta quando `moderate | urgent | emergency`.
-2. **Motor de IA com Triagem em 4 Níveis + Guardrails Anti-Alucinação (`src/whatsapp-ai.ts`):**
-   - Classificar `severity: normal | moderate | urgent | emergency` considerando horário da empresa (aberta vs. fechada).
-   - Em `emergency`: orientar imediatamente com `emergency_service_name` / `emergency_service_phone` sem aguardar humano e criar alerta paralelo.
-   - **Validador de saída (padrão `agenda-sorriso`):** bloquear qualquer termo em `tenant_protocols.prohibited_terms` e rejeitar preços/horários não presentes na base confirmada, fazendo fallback seguro para handoff humano.
-3. **Central de Atendimento Inteligente (`console/app/empresa/central.tsx`):**
-   - Exibir badges de prioridade (🟢 Normal, 🟡 Moderado, 🟠 Urgente, 🔴 Emergência), resumo para o profissional, status de plantão e botão **Confirmar recebimento do alerta** (separado do envio).
-   - Garantir pausa automática da IA quando `status = 'human'`.
-4. **Alertas reais de Plantão via Brevo + Cron Worker (`workers/jobs`):**
-   - Enviar e-mail de alerta via API HTTPS da Brevo para o contato principal/secundário.
-   - Worker cron (`*/5 * * * *`) usando `FOR UPDATE SKIP LOCKED` para escalonar alertas não confirmados dentro de `escalation_timeout_minutes` para o contato secundário.
+### 🔜 Etapa Imediata — Obrigatório antes do 1º cliente pagante (Piloto Real na Winp)
 
-### Fase 3 — WhatsApp Oficial Multi-empresa em Produção + Áudio + Agenda Genérica
+1. **Configurar segredos nos Workers Cloudflare (sem colocar chaves no Git):**
+   - `winp-atendimento` (já tem `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `META_VERIFY_TOKEN`): adicionar `OPENAI_API_KEY`, `META_APP_SECRET`, `META_ACCESS_TOKEN`, `BREVO_API_KEY`, `BREVO_FROM_EMAIL` e `JOBS_CRON_SECRET`.
+   - `winp-atendimento-console` (já tem `SUPABASE_SECRET_KEY`): adicionar `OPENAI_API_KEY` e `META_ACCESS_TOKEN`.
+   - _(Opcional antes de comprar créditos OpenAI/Meta: criar Simulador de WhatsApp autenticado na aba `Clientes → Atendimento 24h` + fallback gratuito com Cloudflare Workers AI no Cérebro IA.)_
+2. **Vincular número piloto na Meta (`WINP AI Systems` / App `1494590928705303`):**
+   - Resolver posse do `(62) 99333-8686` ou usar número novo dedicado (ou número de teste gratuito da Meta para homologação) e cadastrar o `phone_number_id` em `public.channels` para `winp`.
+3. **Validação ponta a ponta com número real:**
+   - Testar 2ª via de fatura (confirmar R\$ 0 de IA), horário de funcionamento por código, IA normal, alerta moderado/urgente/emergência (e-mail Brevo + escalonamento no Cron após timeout), pausa automática ao assumir humano, deduplicação de webhook e isolamento entre 2 empresas (`winp` vs `caio-cliente`).
+4. **Domínio `www.winp.com.br` e infraestrutura comercial:**
+   - Vincular zona DNS `winp.com.br` na Cloudflare da Winp para sair de `*.workers.dev`.
+   - Subir para **Supabase Pro** (backups automáticos e sem pausa por inatividade) + ensaio real de restauração de backup antes de atender clientes pagantes 24/7.
 
-1. **Desbloqueio do número piloto Meta** (resolver posse de `(62) 99333-8686` ou usar número novo dedicado no portfólio `WINP AI Systems`) e configurar segredos nos Workers (`META_APP_SECRET`, `META_ACCESS_TOKEN`, `OPENAI_API_KEY`).
-2. **Meta Embedded Signup (coexistência) + Criptografia `AES-256-GCM`** de tokens por empresa no Edge (`META_TOKEN_ENCRYPTION_KEY`) + máquina de estados `unresolved` sem reenvio duplicado em erros `>= 500`.
-3. **Áudio no WhatsApp:** download com allowlist SSRF (`lookaside.fbsbx.com` / `graph.facebook.com`, limite 10 MB) + transcrição (`gpt-4o-mini-transcribe`).
-4. **Módulo Agenda Genérico:** profissionais/recursos, serviços com duração, bloqueios, prevenção de conflitos, lembretes no Worker cron e Google Calendar OAuth.
+### Fase 3 — Escala Multi-empresa & Canais Avançados
 
-### Fase 4 — Operação Comercial SaaS & Domínio `www.winp.com.br`
+1. **Meta Embedded Signup (coexistência) + Criptografia `AES-256-GCM`** de tokens por empresa no Edge (`META_TOKEN_ENCRYPTION_KEY`) + máquina de estados `unresolved` sem reenvio duplicado em erros `>= 500`.
+2. **Áudio no WhatsApp:** download com allowlist SSRF (`lookaside.fbsbx.com` / `graph.facebook.com`, limite 10 MB) + transcrição (`gpt-4o-mini-transcribe`).
+3. **Módulo Agenda Genérico:** profissionais/recursos, serviços com duração, bloqueios, prevenção de conflitos, lembretes no Cron e Google Calendar OAuth.
+
+### Fase 4 — Camada Comercial SaaS & Expansão Winp
 
 1. **Testes gratuitos de 14 dias** gerenciados pelo admin + **carteira de créditos idempotente** (`300 / 800 / 2.000` créditos) + **Stripe** (quando cobrança for habilitada).
-2. **LGPD & Governança:** Política de Privacidade, Termos ativos, exportação JSON paginada por empresa e ensaio de restauração de backup no Supabase.
-3. **Domínio `www.winp.com.br`:** vincular zona DNS na conta Cloudflare da Winp e apontar a vitrine `/` e o painel `app.winp.com.br` (ou subdomínio escolhido).
-4. **Migração gradual** dos clientes do Agenda Sorriso para a plataforma Winp quando validado 100% em produção.
+2. **LGPD & Governança:** Política de Privacidade, Termos ativos e exportação JSON paginada por empresa.
+3. **Migração gradual** dos clientes do Agenda Sorriso para a plataforma Winp quando validado 100% em produção.
 
 ---
 
