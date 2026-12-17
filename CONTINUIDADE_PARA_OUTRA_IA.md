@@ -124,7 +124,7 @@ Não misturar contas, bancos ou credenciais dos projetos antigos da conta Lucof 
   - Migração `013` (`20261217001300_segment_onboarding.sql`): `provision_company(..., initial_segment)` já cria a empresa com `segment_slug`, sala modular exata do segmento e protocolo inicial em 1 passo.
   - Amostra pública `/demo/[section]?segmento=...` permite trocar de segmento ao vivo e ver o menu lateral adaptar-se na hora (ex.: _Contabilidade_ esconde _Produtos & Estoque_ e exibe _Documentos & Obrigações_).
   - Formulário "Cadastrar empresa" em `/empresa` inclui seletor de segmento.
-- **Status em produção (17/12/2026):** migrações `001` a `011` aplicadas em `winp-sistemas-prod`; migrações `012` e `013` prontas para aplicar juntas + deploy dos dois Workers.
+- **Status em produção (17/12/2026):** migrações `001` a `013` aplicadas em `winp-sistemas-prod`, Cron `*/5 * * * *` ativo no `winp-atendimento` (`80ebb445`) e `winp-atendimento-console` (`1c156ed3`) publicado.
 
 ---
 

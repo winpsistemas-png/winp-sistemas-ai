@@ -7,7 +7,7 @@
 
 - Vitrine pública & Winp Atendimento (`winp-atendimento`): <https://winp-atendimento.winpsistemas.workers.dev/> (`/`, `/atendimento`, `/assistente`)
 - Painel operacional (`winp-atendimento-console`): <https://winp-atendimento-console.winpsistemas.workers.dev/login>
-- Banco de produção (Supabase, org `Winp`): `winp-sistemas-prod` (`bhuqwqtlrqvdlkunxrkf`, São Paulo) — migrações `001` a `011` aplicadas em produção
+- Banco de produção (Supabase, org `Winp`): `winp-sistemas-prod` (`bhuqwqtlrqvdlkunxrkf`, São Paulo) — migrações `001` a `013` aplicadas em produção
 - Meta App: `Winp Sistemas AI Atendimento` (`1494590928705303`) no portfólio `WINP AI Systems` (`1477509101156037`)
 
 ## Concluído em 16/12/2026
